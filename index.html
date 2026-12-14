@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مجمع الأطباء المختصون الطبي</title>
+<meta name="description" content="مجمع الأطباء المختصون الطبي في محافظة المخواة: طوارئ على مدار الساعة وعيادات وأقسام طبية متخصصة تحت سقف واحد.">
+<meta name="description" content="مجمع الأطباء المختصون الطبي في محافظة المخواة: طوارئ على مدار الساعة وعيادات وأقسام متخصصة تحت سقف واحد.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="assets/logo-icon.png">
+<link rel="apple-touch-icon" href="assets/logo-icon.png">
+<meta property="og:title" content="مجمع الأطباء المختصون الطبي">
+<meta property="og:description" content="طوارئ على مدار الساعة وعيادات وأقسام متخصصة في محافظة المخواة.">
+<meta property="og:image" content="https://sdc-complex.com/assets/logo-full.png">
+<meta property="og:url" content="https://sdc-complex.com/">
+<link rel="canonical" href="https://sdc-complex.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --p:#62469A; --p2:#533A88; --p3:#3B2768; --p4:#271A47;
+  --pl:#EFEAF7; --pbg:#F8F6FC;
+  --t:#3DBCBB; --t2:#2A9F9E; --tl:#61C6C8; --tbg:#E6F7F7;
+  --ink:#1F1730; --mut:#6E6680; --line:#E6E0F0;
+  --r:28px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font:16px/1.75 'Tajawal',system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.btn,nav a{font-family:'Cairo',system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+ul{list-style:none;margin:0;padding:0}
+img{display:block;max-width:100%}
+svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 26px;border-radius:16px;font-weight:700;font-size:15px;border:0;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--tl);outline-offset:3px}
+.btn-glass{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px)}
+.btn-glass:hover{background:rgba(255,255,255,.22)}
+.btn-teal{background:var(--t);color:#fff}
+.btn-teal:hover{background:var(--t2)}
+.head{text-align:center;max-width:680px;margin:0 auto 48px}
+.head h2{font-size:clamp(28px,3.6vw,40px);line-height:1.25;margin:0 0 10px;color:var(--ink)}
+.head p{margin:0;color:var(--mut);font-size:17px}
+
+/* header */
+header{position:sticky;top:0;z-index:60;background:rgba(83,58,136,.94);backdrop-filter:blur(10px);transition:box-shadow .2s}
+header.solid{box-shadow:0 10px 30px -15px rgba(39,26,71,.6)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:84px;max-width:1440px}
+header nav{margin-inline-start:auto}
+.brand{display:flex;align-items:center;gap:10px;color:#fff}
+.brand img{height:58px;width:auto}
+.brand b{display:block;font-family:'Cairo';font-size:16px;line-height:1.25}
+.brand small{display:block;font-size:11.5px;color:var(--tl);letter-spacing:.2px}
+nav ul{display:flex;gap:18px}
+nav a{color:rgba(255,255,255,.86);font-weight:600;font-size:14px;white-space:nowrap;padding:8px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a.on{color:#fff;border-color:#fff}
+.lang{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font:700 14px 'Cairo',sans-serif;cursor:pointer}
+.lang:hover{background:rgba(255,255,255,.2)}
+.lang svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+[dir="ltr"] .card .more::after{content:"→"}
+[dir="ltr"] .sl-btn svg{transform:scaleX(-1)}
+[dir="ltr"] body{font-family:'Tajawal',system-ui,sans-serif}
+.burger{display:none;width:48px;height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;cursor:pointer}
+.burger svg{width:22px;height:22px;stroke:#fff;stroke-width:2;fill:none;stroke-linecap:round}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:
+  radial-gradient(700px 500px at 18% 55%,rgba(97,198,200,.35),transparent 65%),
+  radial-gradient(900px 600px at 100% 0%,#6E52A8 0%,transparent 60%),
+  linear-gradient(120deg,var(--p3) 0%,var(--p2) 45%,var(--p) 100%)}
+.plus-bg{position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M26 20h4v6h6v4h-6v6h-4v-6h-6v-4h6z' fill='white'/%3E%3C/svg%3E")}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;min-height:560px;padding-top:40px;padding-bottom:70px}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.15;margin:0 0 18px;font-weight:900}
+.hero h1 span{color:var(--tl)}
+.hero p.lead{font-size:18px;color:rgba(255,255,255,.86);max-width:540px;margin:0 0 30px}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
+.fact{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);padding:10px 16px;border-radius:16px;font-size:14px}
+.fact b{font-family:'Cairo';font-size:20px;color:#fff}
+.fact svg.i{width:22px;height:22px;color:var(--tl)}
+.art{position:relative;display:grid;place-items:center}
+.halo{width:min(440px,100%);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.18),rgba(255,255,255,.04) 62%,transparent 63%);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.18),0 0 0 22px rgba(255,255,255,.05),0 0 0 46px rgba(255,255,255,.03)}
+.halo img{width:58%;filter:drop-shadow(0 18px 30px rgba(20,10,45,.35))}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 22px}
+.chip{position:relative;display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border-radius:18px;padding:12px 16px;box-shadow:0 24px 40px -20px rgba(20,10,45,.6);font-size:13.5px;line-height:1.35}
+.chip b{display:block;font-family:'Cairo';font-size:15px;color:var(--p3)}
+.chip .dot{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--tbg);color:var(--t2);flex:none}
+.chip .dot svg.i{width:22px;height:22px}
+
+/* about */
+.about{padding:90px 0 40px}
+.about-card{background:var(--pbg);border-radius:60px;padding:56px 32px;text-align:center;position:relative;overflow:hidden}
+.about-card::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;left:-140px;bottom:-200px;background:radial-gradient(circle,rgba(97,198,200,.18),transparent 70%)}
+.about-card h2{font-size:clamp(28px,3.6vw,40px);margin:0 0 10px}
+.about-card .sub{color:var(--mut);margin:0 0 22px;font-size:17px}
+.about-card img{width:86px;margin:0 auto 22px}
+.about-card p.body{max-width:760px;margin:0 auto;font-size:17px;font-weight:500;position:relative;z-index:1}
+.vmv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:80px}
+.vm{position:relative;border:1px solid var(--line);border-radius:44px;padding:74px 26px 32px;text-align:center;background:#fff}
+.vm .badge{position:absolute;top:-42px;right:50%;transform:translateX(50%);width:96px;height:96px;border-radius:30px;background:var(--p);color:#fff;display:grid;place-items:center;box-shadow:0 18px 30px -16px rgba(98,70,154,.8)}
+.vm .badge svg.i{width:44px;height:44px;stroke-width:1.5}
+.vm h3{margin:0 0 10px;font-size:21px}
+.vm p{margin:0;color:#3d3550;font-weight:500;font-size:15.5px}
+
+/* clinics */
+.clinics{padding:80px 0}
+.er{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center;background:linear-gradient(120deg,var(--p3),var(--p));color:#fff;border-radius:var(--r);padding:28px 32px;margin-bottom:30px}
+.er .ic{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);border:2px solid var(--tl);color:#fff}
+.er .ic svg.i{width:38px;height:38px}
+.er h3{margin:0 0 4px;font-size:24px}
+.er h3 span{color:var(--tl)}
+.er p{margin:0;color:rgba(255,255,255,.85)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 26px}
+.card{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;border:1px solid var(--line);border-radius:var(--r);padding:26px;background:#fff;transition:box-shadow .25s,transform .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 26px 40px -26px rgba(98,70,154,.45)}
+.card .ic{width:70px;height:70px;border-radius:50%;border:2px solid var(--p);display:grid;place-items:center;color:var(--p);background:var(--pbg)}
+.card .ic svg.i{width:32px;height:32px}
+.card h3{margin:2px 0 6px;font-size:19px}
+.card p{margin:0 0 10px;color:#463e58;font-size:15px;display:flex;gap:8px}
+.card p::before{content:"";flex:none;width:20px;height:20px;margin-top:4px;border-radius:50%;background:var(--tbg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.5 2.5L14 7.5' fill='none' stroke='%232A9F9E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.card .more{display:inline-flex;align-items:center;gap:8px;color:var(--p);font-weight:700;font-family:'Cairo';font-size:14.5px;min-height:44px}
+.card .more::after{content:"←";font-size:18px}
+
+/* booking band */
+.band{position:relative;overflow:hidden;background:linear-gradient(120deg,var(--p) 0%,var(--p2) 55%,var(--p3) 100%);color:#fff;padding:90px 0}
+.band .plus-bg{opacity:.06}
+.band .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:start}
+.form{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:36px;padding:38px}
+.form h2,.contact h2{font-size:clamp(26px,3vw,34px);margin:0 0 6px}
+.form .sub,.contact .sub{color:rgba(255,255,255,.78);margin:0 0 24px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:14px;color:rgba(255,255,255,.85);margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;font:16px 'Tajawal',sans-serif;color:#fff;background:transparent;border:0;border-bottom:1.5px solid rgba(255,255,255,.45);padding:10px 2px;border-radius:0}
+.field select option{color:var(--ink)}
+.field textarea{min-height:70px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:rgba(255,255,255,.55)}
+.form .btn{width:100%;margin-top:8px;background:#fff;color:var(--p2)}
+.form .btn:hover{background:var(--tbg)}
+.note{font-size:13px;color:rgba(255,255,255,.7);text-align:center;margin:12px 0 0}
+.wa{display:none;margin-top:16px;padding:16px;border-radius:18px;background:rgba(97,198,200,.2);border:1px solid rgba(97,198,200,.5);text-align:center;font-size:14.5px}
+.wa.show{display:block}
+.wa .btn{margin-top:10px;background:var(--t);color:#fff}
+.contact ul li{display:flex;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.contact ul li:last-child{border:0}
+.contact .ic{width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.12);color:var(--tl)}
+.contact small{display:block;color:rgba(255,255,255,.7);font-size:14px}
+.contact b{font-family:'Cairo';font-size:17px;unicode-bidi:plaintext}
+.contact a b{text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:5px}
+
+/* footer */
+footer{padding:56px 0 24px;text-align:center}
+footer img{width:220px;margin:0 auto 26px}
+footer ul{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 28px;margin-bottom:34px}
+footer ul a{font-weight:600;font-family:'Cairo';font-size:15px}
+footer ul a:hover{color:var(--p)}
+footer .bottom{border-top:1px solid var(--line);padding-top:20px;color:var(--mut);font-size:14px}
+
+/* sliders */
+.slider{--pv:4;--gap:24px;position:relative}
+.partner-sl{--pv:5;--gap:18px}
+.viewport{overflow:hidden;padding:6px 2px 10px}
+.track{display:flex;gap:var(--gap);transition:transform .6s cubic-bezier(.4,0,.2,1);will-change:transform}
+.slide{flex:0 0 calc((100% - (var(--pv) - 1) * var(--gap)) / var(--pv))}
+.sl-ctl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:22px}
+.sl-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--p);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
+.sl-btn:hover{background:var(--p);color:#fff}
+.sl-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dots{display:flex;gap:8px}
+.dots button{width:10px;height:10px;padding:0;border-radius:99px;border:0;background:#D6CDE8;cursor:pointer;transition:width .3s,background .3s}
+.dots button[aria-current="true"]{width:26px;background:var(--p)}
+.doc .ph.has{border:0;background:var(--pl);box-shadow:0 20px 34px -24px rgba(98,70,154,.7)}
+/* team */
+.team{padding:40px 0 80px;background:linear-gradient(180deg,#fff,var(--pbg))}
+.doc{margin:0;text-align:center}
+.doc .ph{aspect-ratio:4/5;border-radius:var(--r);border:2px dashed #C9BCE3;background:#fff;display:grid;place-content:center;justify-items:center;gap:8px;color:var(--p);overflow:hidden}
+.doc .ph img{width:100%;height:100%;object-fit:cover}
+.doc .ph.logo{background:linear-gradient(160deg,#fff,var(--pbg))}
+.doc .ph.logo img{width:62%;height:auto;object-fit:contain;place-self:center}
+.doc .ph svg.i{width:54px;height:54px;stroke-width:1.3;opacity:.7}
+.doc .ph span{font-size:14px;color:var(--mut)}
+.doc figcaption{padding-top:14px}
+.doc b{display:block;font-family:'Cairo';font-size:17px}
+.doc small{color:var(--t2);font-weight:700;font-size:14px}
+.doc .bio{margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--mut)}
+.doc .bio span{display:block}
+/* partners */
+.partners{padding:80px 0}
+.logo-slot{aspect-ratio:3/2;border-radius:22px;border:2px dashed var(--line);background:#fff;display:grid;place-content:center;justify-items:center;gap:6px;color:var(--p)}
+.logo-slot img{max-width:80%;max-height:70%;object-fit:contain}
+.logo-slot svg.i{width:34px;height:34px;opacity:.6}
+.logo-slot span{font-size:13px;color:var(--mut)}
+.logo-slot.has,.logo-slot.named{aspect-ratio:auto;height:210px;border:1px solid var(--line);padding:16px 12px;gap:12px;grid-template-rows:1fr auto;align-items:center}
+.logo-slot.has img{max-width:100%;max-height:110px;width:auto;height:auto;object-fit:contain;justify-self:center;align-self:center}
+.logo-slot.has span,.logo-slot.named span{font-family:'Cairo';font-weight:700;font-size:13.5px;line-height:1.45;color:var(--ink);text-align:center}
+.logo-slot.named svg.i{align-self:end}
+/* offers & news */
+.offers{padding:80px 0}
+.news{padding:80px 0;background:linear-gradient(180deg,#fff,var(--pbg))}
+.soon-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.soon{border:2px dashed #C9BCE3;border-radius:var(--r);background:#fff;min-height:240px;display:grid;place-content:center;justify-items:center;gap:10px;padding:24px;text-align:center;color:var(--p)}
+.soon svg.i{width:46px;height:46px;stroke-width:1.4;opacity:.75}
+.soon b{font-family:'Cairo';font-size:17px;color:var(--ink)}
+.soon span{font-size:14px;color:var(--mut)}
+.news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.news-card{border:1px solid var(--line);border-radius:var(--r);background:#fff;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .25s,transform .25s}
+.news-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(60,30,110,.35)}
+.news-img{aspect-ratio:16/10;background:var(--pbg);overflow:hidden}
+.news-img img{width:100%;height:100%;object-fit:cover;display:block}
+.news-body{padding:20px 22px 24px;display:grid;gap:8px}
+.news-date{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--p);font-weight:600}
+.news-date svg.i{width:16px;height:16px}
+.news-card h3{font-family:'Cairo';font-size:17.5px;line-height:1.5;margin:0;color:var(--ink)}
+.news-card p{margin:0;font-size:14.5px;line-height:1.75;color:var(--mut)}
+@media (max-width:980px){.news-grid{grid-template-columns:minmax(0,1fr)}}
+.soon.hl{border-style:solid;border-color:var(--p);background:linear-gradient(160deg,#fff,var(--pbg))}
+.soon.hl b{color:var(--p);font-size:19px}
+@media (max-width:980px){.soon-grid{grid-template-columns:minmax(0,1fr)}.soon{min-height:170px}}
+/* insurance */
+.insurance{padding:80px 0;background:linear-gradient(180deg,var(--pbg),#fff)}
+.ins-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;max-width:1200px;margin:0 auto}
+.ins-grid .logo-slot img{max-height:80px}
+.ins-grid .logo-slot img.sq{max-height:110px;border-radius:12px}
+.ins-grid .logo-slot img.tall{max-height:110px}
+@media (max-width:980px) and (min-width:601px){.ins-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ins-name{font-family:'Cairo';font-weight:800;font-size:22px;color:var(--p);align-self:center}
+.ins-note{text-align:center;color:var(--mut);font-size:14px;margin-top:22px}
+@media (max-width:600px){.ins-grid{grid-template-columns:1fr 1fr;gap:14px}.ins-grid .logo-slot{height:170px}}
+/* social */
+.follow{font-size:18px;margin:26px 0 12px}
+.social{display:flex;gap:12px;flex-wrap:wrap}
+.social a{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;transition:background .2s,transform .2s}
+.social a:hover{background:var(--t);transform:translateY(-2px)}
+.social svg.i{width:24px;height:24px}
+.social.light{justify-content:center;margin:-10px 0 28px}
+.social.light a{background:var(--pbg);border-color:var(--line);color:var(--p)}
+.social.light a:hover{background:var(--p);color:#fff}
+
+.fab{position:fixed;left:20px;bottom:20px;z-index:70;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 16px 30px -12px rgba(0,0,0,.45)}
+.fab svg{width:30px;height:30px;fill:#fff}
+
+@media (max-width:1360px){
+  nav{display:none}
+  .lang{margin-inline-start:auto}
+  nav.open{display:block;position:absolute;top:84px;right:12px;left:12px;background:#fff;border-radius:22px;padding:14px;box-shadow:0 24px 40px -20px rgba(20,10,45,.5)}
+  nav.open ul{flex-direction:column;gap:0}
+  nav.open a{display:block;color:var(--ink);padding:12px 14px;border:0;border-radius:12px}
+  nav.open a:hover{background:var(--pbg)}
+  .burger{display:grid;place-items:center}
+  header .cta{display:none}
+}
+@media (max-width:980px){
+  .hero .wrap,.band .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap{min-height:0;padding-top:30px}
+  .art{order:-1;max-width:380px;margin:0 auto;width:100%}
+  .vmv{grid-template-columns:minmax(0,1fr);gap:70px}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .slider{--pv:3}
+  .partner-sl{--pv:4}
+}
+@media (max-width:600px){
+  .brand img{height:48px}
+  .brand b{font-size:14px}
+  .brand small{display:none}
+  .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .chip{font-size:12px;padding:9px 10px;gap:8px}
+  .chip b{font-size:13.5px}
+  .chip .dot{width:32px;height:32px}
+  .er{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center}
+  .card{grid-template-columns:minmax(0,1fr)}
+  .about-card{border-radius:40px;padding:44px 20px}
+  .form{padding:28px 20px;border-radius:28px}
+  .slider{--pv:2;--gap:14px}
+  .partner-sl{--pv:2}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-er" viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/><path d="M12 3a9 9 0 1 1 0 18"/></symbol>
+  <symbol id="i-steth" viewBox="0 0 24 24"><path d="M6 3v5a4 4 0 0 0 8 0V3"/><path d="M10 12v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></symbol>
+  <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12.5h7M7 16h4"/></symbol>
+  <symbol id="i-kid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9 14.5c1.6 1.3 4.4 1.3 6 0"/><circle cx="9.5" cy="10.5" r=".6"/><circle cx="14.5" cy="10.5" r=".6"/><path d="M12 4c-1 1.2-.6 2.4.6 2.4"/></symbol>
+  <symbol id="i-ob" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><path d="M12 8c-2.5 0-3.5 2-3.5 4l1 2h1.5l-.5 7h3l-.3-4.5c2.3-.3 3.8-2 3.8-3.8 0-2.2-1.8-3.4-3.5-3.5"/></symbol>
+  <symbol id="i-int" viewBox="0 0 24 24"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/></symbol>
+  <symbol id="i-derm" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
+  <symbol id="i-laser" viewBox="0 0 24 24"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/><path d="M18.5 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/><path d="M5 16l.6 1.4L7 18l-1.4.6L5 20l-.6-1.4L3 18l1.4-.6z"/></symbol>
+  <symbol id="i-tooth" viewBox="0 0 24 24"><path d="M7.5 3.5c-2.5 0-4 2-3.5 5 .4 2.3 1.4 3.5 1.8 6 .5 3 1 6 2.6 6 1.8 0 1.6-5 3.6-5s1.8 5 3.6 5c1.6 0 2.1-3 2.6-6 .4-2.5 1.4-3.7 1.8-6 .5-3-1-5-3.5-5-2 0-2.6 1.2-4.5 1.2S9.5 3.5 7.5 3.5z"/></symbol>
+  <symbol id="i-xray" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M12 6.5v11M8 9h8M7.5 12h9M8 15h8"/></symbol>
+  <symbol id="i-lab" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 15h9"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M12 11.5v5M9.5 14h5"/></symbol>
+  <symbol id="i-work" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="M8.5 12.5l2.2 2.2 4.8-4.7"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M3 12h3M18 12h3M12 3v3M12 18v3"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M21 8.5V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8.5"/><path d="M3 8.5l9 6 9-6-9-5.5z"/><path d="M8 11V6h8v5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M9 10.5c.3 1.8 2.2 3.7 4 4l1.2-1.2 1.8.8"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".7"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 3.5v11.2a3.8 3.8 0 1 1-3.8-3.8"/><path d="M14 3.5c.3 2.6 2.2 4.4 5 4.6"/></symbol>
+  <symbol id="i-snap" viewBox="0 0 24 24"><path d="M12 3.5c-3 0-5 2.2-5 5v2.3l-1.8-.4c-.6 0-.8.7-.3 1l1.9 1c-.6 1.9-1.8 3.2-3.3 3.8.4.9 1.6 1 2.6 1.2l.4 1.3 1.8-.2c.8 0 1.7 1.3 3.7 1.3s2.9-1.3 3.7-1.3l1.8.2.4-1.3c1-.2 2.2-.3 2.6-1.2-1.5-.6-2.7-1.9-3.3-3.8l1.9-1c.5-.3.3-1-.3-1l-1.8.4V8.5c0-2.8-2-5-5-5z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></symbol>
+  <symbol id="i-hands" viewBox="0 0 24 24"><path d="M3 11l4-4 4 2 2-1.5 4 .5 4 4"/><path d="M7 7l-3 9 3 2"/><path d="M17 8l3 8-3 2"/><path d="M9.5 13.5l2 2M11.5 12l2.5 2.5M8 15l1.8 1.8M13 11l2.5 2.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><path d="M16.75 14v5.5M14 16.75h5.5"/></symbol>
+</svg>
+
+<header id="top">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="مجمع الأطباء المختصون الطبي">
+      <img src="assets/logo-icon-light.png" alt="">
+      <span><b>مجمع الأطباء المختصون الطبي</b><small>Specialist Doctors Medical Complex</small></span>
+    </a>
+    <nav id="nav" aria-label="القائمة الرئيسية">
+      <ul>
+        <li><a href="#home" class="on">الرئيسية</a></li>
+        <li><a href="#about">نبذة عنا</a></li>
+        <li><a href="#clinics">العيادات والأقسام</a></li>
+        <li><a href="#offers">العروض</a></li>
+        <li><a href="#team">كوادرنا</a></li>
+        <li><a href="#partners">شراكاتنا</a></li>
+        <li><a href="#insurance">التأمين</a></li>
+        <li><a href="#news">أخبارنا</a></li>
+        <li><a href="#book">احجز موعدك</a></li>
+        <li><a href="#contact">تواصل معنا</a></li>
+      </ul>
+    </nav>
+    <button class="lang" id="langBtn" type="button" data-noi18n lang="en"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>English</span></button>
+    <a class="btn btn-glass cta" href="#book">احجز موعدك</a>
+    <button class="burger" id="burger" aria-label="فتح القائمة" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="plus-bg"></div>
+  <div class="wrap">
+    <div>
+      <div class="chips">
+        <div class="chip c1"><span class="dot"><svg class="i"><use href="#i-er"/></svg></span><span><b>طوارئ 24/7</b>استقبال الحالات في أي وقت</span></div>
+        <div class="chip c2"><span class="dot"><svg class="i"><use href="#i-home"/></svg></span><span><b>زيارات منزلية</b>رعاية طبية في بيتك</span></div>
+      </div>
+      <h1>مجمع الأطباء <span>المختصون</span> الطبي</h1>
+      <p class="lead">حلول طبية متكاملة في محافظة المخواة: قسم طوارئ يعمل على مدار الساعة، وعيادات وأقسام متخصصة تحت سقف واحد، بإشراف نخبة من الأطباء المتخصصين.</p>
+      <div class="acts">
+        <a class="btn btn-teal" href="#book">احجز موعدك</a>
+        <a class="btn btn-glass" href="#clinics">العيادات والأقسام</a>
+      </div>
+      <div class="facts">
+        <div class="fact"><svg class="i"><use href="#i-clock"/></svg><span><b>24</b> ساعة طوارئ</span></div>
+        <div class="fact"><svg class="i"><use href="#i-grid"/></svg><span><b>12</b> عيادة وقسمًا</span></div>
+        <div class="fact"><svg class="i"><use href="#i-pin"/></svg><span>محافظة المخواة</span></div>
+      </div>
+    </div>
+    <div class="art">
+      <div class="halo"><img src="assets/logo-icon-light.png" alt="شعار مجمع الأطباء المختصون الطبي"></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-card">
+      <h2>نبذة عن مجمع الأطباء</h2>
+      <p class="sub">فريق طبي بخبرات عالية، وتجهيزات حديثة، وخدمات متكاملة</p>
+      <img src="assets/logo-icon.png" alt="">
+      <p class="body"><b>مجمع الأطباء المختصون الطبي</b> منشأة صحية خاصة متكاملة في محافظة المخواة بمنطقة الباحة، يضم نخبة من الأطباء المتخصصين، ويقدّم خدماته للأفراد والأسر والشركات والمؤسسات.</p>
+    </div>
+    <div class="vmv">
+      <div class="vm"><span class="badge"><svg class="i"><use href="#i-eye"/></svg></span><h3>رؤيتنا</h3><p>التميز والابتكار في تقديم الخدمات الطبية بمستوى عالمي، وبناء علاقات وطيدة مع المجتمع المحلي بقطاعيه الحكومي والخاص.</p></div>
+      <div class="vm"><span class="badge"><svg class="i"><use href="#i-mail"/></svg></span><h3>رسالتنا</h3><p>تقديم أعلى مستوى من الرعاية الصحية المتخصصة بجودة عالية، وتطوير مهارات الطاقم الطبي لخلق روح الإبداع والتعاون.</p></div>
+      <div class="vm"><span class="badge"><svg class="i"><use href="#i-star"/></svg></span><h3>قيمنا</h3><p>المريض أولًا، النزاهة والشفافية، الجودة والإبداع، الشراكة والتعاون.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="clinics" id="clinics">
+  <div class="wrap">
+    <div class="head">
+      <h2>العيادات والأقسام</h2>
+      <p>عيادات وأقسام طبية متخصصة تغطي احتياجاتك واحتياجات أسرتك</p>
+    </div>
+
+    <div class="er">
+      <span class="ic"><svg class="i"><use href="#i-er"/></svg></span>
+      <div><h3>طب الطوارئ <span>24/7</span></h3><p>استقبال الحالات الطارئة والإسعافية على مدار الساعة طوال أيام الأسبوع، مع تقييم سريع وتدخل طبي فوري.</p></div>
+      <a class="btn btn-teal" href="#contact">تواصل معنا الآن</a>
+    </div>
+
+    <div class="grid">
+      <article class="card"><span class="ic"><svg class="i"><use href="#i-steth"/></svg></span><div><h3>عيادة الطب العام</h3><p>فحص وتشخيص وعلاج الحالات المرضية الشائعة للكبار والصغار.</p><a class="more" href="#book" data-dept="عيادة الطب العام">احجز موعدًا</a></div></article>
+      <article class="card"><span class="ic"><svg class="i"><use href="#i-kid"/></svg></span><div><h3>عيادة الأطفال</h3><p>رعاية صحية للأطفال وحديثي الولادة، من الفحص الدوري ومتابعة النمو إلى علاج الأمراض الشائعة.</p><a class="more" href="#book" data-dept="عيادة الأطفال">احجز موعدًا</a></div></article>
+      <article class="card"><span class="ic"><svg class="i"><use href="#i-ob"/></svg></span><div><h3>عيادة النساء والولادة</h3><p>متابعة الحمل والولادة ورعاية صحة المرأة في مختلف مراحلها.</p><a class="more" href="#book" data-dept="عيادة النساء والولادة">احجز موعدًا</a></div></article>
+      <article class="card"><span class="ic"><svg class="i"><use href="#i-int"/></svg></span><div><h3>عيادة الباطنية</h3><p>تشخيص ومتابعة الأمراض المزمنة مثل السكري والضغط، وأمراض الجهاز الهضمي.</p><a class="more" href="#book" data-dept="عيادة الباطنية">احجز موعدًا</a></div></article>
+      <article class="card"><span class="ic"><svg class="i"><use href="#i-derm"/></svg></span><div><h3>عيادة الجلدية</h3><p>تشخيص وعلاج أمراض الجلد والشعر والأظافر.</p><a class="more" href="#book" data-dept="عيادة الجلدية">احجز موعدًا</a></div></article>
+      <article class="card"><span class="ic"><svg class="i"><use href="#i-laser"/></svg></span><div><h3>عيادة التجميل والليزر</h3><p>جلسات الليزر وعلاجات البشرة التجميلية بإشراف طبي متخصص.</p><a class="more" href="#book" data-dept="عيادة التجميل والليزر">احجز موعدًا</a></div></article>
+      <article class="card"><span class="ic"><svg class="i"><use href="#i-tooth"/></svg></span><div><h3>عيادة الأسنان</h3><p>علاج الأسنان وتجميلها والعناية بصحة الفم للكبار والصغار.</p><a class="more" href="#book" data-dept="عيادة الأسنان">احجز موعدًا</a></div></article>
+      <article class="card"><span class="ic"><svg class="i"><use href="#i-xray"/></svg></span><div><h3>قسم الأشعة</h3><p>تصوير طبي تشخيصي يساعد الأطباء على الوصول إلى تشخيص دقيق.</p><a class="more" href="#book" data-dept="قسم الأشعة">احجز موعدًا</a></div></article>
+      <article class="card"><span class="ic"><svg class="i"><use href="#i-lab"/></svg></span><div><h3>قسم المختبر</h3><p>تحاليل طبية شاملة بنتائج دقيقة وسريعة.</p><a class="more" href="#book" data-dept="قسم المختبر">احجز موعدًا</a></div></article>
+      <article class="card"><span class="ic"><svg class="i"><use href="#i-home"/></svg></span><div><h3>قسم الزيارات المنزلية</h3><p>رعاية طبية في منزل المريض لكبار السن ومن يصعب عليهم الحضور.</p><a class="more" href="#book" data-dept="قسم الزيارات المنزلية">اطلب زيارة</a></div></article>
+      <article class="card"><span class="ic"><svg class="i"><use href="#i-work"/></svg></span><div><h3>قسم فحص العمالة</h3><p>فحص العمالة الوافدة والعاملين في الأغذية بسرعة وكفاءة، مع خدمات خاصة للشركات.</p><a class="more" href="#book" data-dept="قسم فحص العمالة">احجز موعدًا</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="offers" id="offers">
+  <div class="wrap">
+    <div class="head">
+      <h2>العروض</h2>
+      <p>عروض وباقات المجمع</p>
+    </div>
+    <div class="soon-grid">
+      <div class="soon hl"><svg class="i"><use href="#i-tag"/></svg><b>قريبًا عروض نهاية العام</b><span>تابعونا لمعرفة أحدث العروض</span></div>
+      <div class="soon"><svg class="i"><use href="#i-tag"/></svg><b>عروض قادمة قريبًا</b><span>تابعونا لمعرفة أحدث العروض</span></div>
+      <div class="soon"><svg class="i"><use href="#i-tag"/></svg><b>عروض قادمة قريبًا</b><span>تابعونا لمعرفة أحدث العروض</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="team" id="team">
+  <div class="wrap">
+    <div class="head">
+      <h2>كوادرنا</h2>
+      <p>نخبة من الأطباء المتخصصين والكوادر الطبية في خدمتك</p>
+    </div>
+    <div class="slider team-sl" data-slider aria-roledescription="carousel" aria-label="كوادرنا">
+      <div class="viewport"><div class="track">
+        <div class="slide"><figure class="doc"><div class="ph has"><img src="assets/staff-heba.jpg" alt="الدكتورة هبة عبدالله" loading="lazy"></div><figcaption><b>الدكتورة هبة عبدالله</b><small>عيادة الباطنية</small><p class="bio"><span>اخصائية الباطنة العامة والحالات الحرجة والكبد والجهاز الهضمي</span><span>10 سنوات من الخبرة</span></p></figcaption></figure></div>
+        <div class="slide"><figure class="doc"><div class="ph has"><img src="assets/staff-fatima.jpg" alt="الدكتورة فاطمة ابو العنين" loading="lazy"></div><figcaption><b>الدكتورة فاطمة ابو العنين</b><small>عيادة الأطفال</small><p class="bio"><span>أخصائية الاطفال وحديثي الولادة</span><span>خبرة لأكثر من 15 عام</span></p></figcaption></figure></div>
+        <div class="slide"><figure class="doc"><div class="ph has"><img src="assets/staff-eisa.jpg" alt="دكتور عيسى الكيلاني" loading="lazy"></div><figcaption><b>دكتور عيسى الكيلاني</b><small>عيادة الطب العام</small><p class="bio"><span>زمالة بريطانية في الجراحة العامة</span><span>خبرة أكثر من 20 عام</span></p></figcaption></figure></div>
+        <div class="slide"><figure class="doc"><div class="ph has"><img src="assets/staff-ahmed.jpg" alt="دكتور أحمد الحواتي" loading="lazy"></div><figcaption><b>دكتور أحمد الحواتي</b><small>عيادة الطب العام</small><p class="bio"><span>خبرة 20 عام في الطب العام و الطواريء</span></p></figcaption></figure></div>
+        <div class="slide"><figure class="doc"><div class="ph has"><img src="assets/staff-farhat.jpg" alt="الدكتور فرحات فايز" loading="lazy"></div><figcaption><b>الدكتور فرحات فايز</b><small>عيادة الأسنان</small><p class="bio"><span>طب وجراحة الفم و الأسنان</span><span>خبرة اكثر من 17 عام</span></p></figcaption></figure></div>
+        <div class="slide"><figure class="doc"><div class="ph has logo"><img src="assets/logo-icon.png" alt="شعار مجمع الأطباء المختصون الطبي" loading="lazy"></div><figcaption><b>الدكتورة ناهد المحمدي</b><small>عيادة النساء و الولادة</small><p class="bio"><span>أخصائية نساء وتوليد</span><span>بكالوريوس طب وجراحة</span><span>خبرة أكثر من 15 عام</span></p></figcaption></figure></div>
+        <div class="slide"><figure class="doc"><div class="ph has"><img src="assets/staff-omar.jpg" alt="دكتور عمر عبدالعزيز" loading="lazy"></div><figcaption><b>دكتور عمر عبدالعزيز</b><small>قسم المختبر</small><p class="bio"><span>ماجستير مختبرات طبية</span><span>خبرة اكثر من 20 عام</span></p></figcaption></figure></div>
+      </div></div>
+      <div class="sl-ctl">
+        <button class="sl-btn" data-prev aria-label="السابق"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+        <div class="dots" data-dots></div>
+        <button class="sl-btn" data-next aria-label="التالي"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="partners" id="partners">
+  <div class="wrap">
+    <div class="head">
+      <h2>شراكات نعتز بها</h2>
+      <p>جهات نفخر بشراكتنا المجتمعية معها</p>
+    </div>
+    <div class="slider partner-sl" data-slider aria-roledescription="carousel" aria-label="شراكات نعتز بها">
+      <div class="viewport"><div class="track">
+        <div class="slide"><div class="logo-slot has"><img src="assets/partner-police.png" alt="شرطة محافظة المخواة" loading="lazy"><span>شرطة محافظة المخواة</span></div></div>
+        <div class="slide"><div class="logo-slot has"><img src="assets/partner-emirate.png" alt="إمارة محافظة المخواة" loading="lazy"><span>إمارة محافظة المخواة</span></div></div>
+        <div class="slide"><div class="logo-slot has"><img src="assets/partner-traffic.png" alt="مرور محافظة المخواة" loading="lazy"><span>مرور محافظة المخواة</span></div></div>
+        <div class="slide"><div class="logo-slot has"><img src="assets/partner-passports.png" alt="جوازات محافظة المخواة" loading="lazy"><span>جوازات محافظة المخواة</span></div></div>
+        <div class="slide"><div class="logo-slot has"><img src="assets/partner-municipality.png" alt="بلدية محافظة المخواة" loading="lazy"><span>بلدية محافظة المخواة</span></div></div>
+        <div class="slide"><div class="logo-slot has"><img src="assets/partner-water.png" alt="شركة المياه الوطنية بمحافظة المخواة" loading="lazy"><span>شركة المياه الوطنية بمحافظة المخواة</span></div></div>
+        <div class="slide"><div class="logo-slot has"><img src="assets/partner-prosecution.png" alt="النيابة العامة بمحافظة المخواة" loading="lazy"><span>النيابة العامة بمحافظة المخواة</span></div></div>
+        <div class="slide"><div class="logo-slot has"><img src="assets/partner-education.png" alt="مكتب التعليم بمحافظة المخواة" loading="lazy"><span>مكتب التعليم بمحافظة المخواة</span></div></div>
+        <div class="slide"><div class="logo-slot has"><img src="assets/partner-rafq.png" alt="جمعية رافق لرعاية الأيتام بالمخواة" loading="lazy"><span>جمعية رافق لرعاية الأيتام بالمخواة</span></div></div>
+        <div class="slide"><div class="logo-slot has"><img src="assets/partner-chamber.png" alt="الغرفة التجارية بالمخواة" loading="lazy"><span>الغرفة التجارية بالمخواة</span></div></div>
+      </div></div>
+      <div class="sl-ctl">
+        <button class="sl-btn" data-prev aria-label="السابق"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+        <div class="dots" data-dots></div>
+        <button class="sl-btn" data-next aria-label="التالي"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="insurance" id="insurance">
+  <div class="wrap">
+    <div class="head">
+      <h2>شركات التأمين</h2>
+      <p>نستقبل حاملي بطاقات التأمين الطبي من الشركات التالية</p>
+    </div>
+    <div class="ins-grid">
+      <div class="logo-slot has"><img src="assets/insurer-tawuniya.png" alt="التعاونية" loading="lazy"><span>التعاونية</span></div>
+      <div class="logo-slot has"><img class="sq" src="assets/insurer-bupa.png" alt="بوبا العربية" loading="lazy"><span>بوبا العربية</span></div>
+      <div class="logo-slot has"><img src="assets/insurer-medgulf.png" alt="ميدغلف" loading="lazy"><span>ميدغلف</span></div>
+      <div class="logo-slot has"><img src="assets/insurer-walaa.png" alt="ولاء" loading="lazy"><span>ولاء</span></div>
+      <div class="logo-slot has"><img src="assets/insurer-alrajhi.png" alt="تكافل الراجحي" loading="lazy"><span>تكافل الراجحي</span></div>
+    </div>
+    <p class="ins-note">للاستفسار عن تغطية بطاقتك تواصل معنا قبل زيارتك</p>
+  </div>
+</section>
+
+<section class="news" id="news">
+  <div class="wrap">
+    <div class="head">
+      <h2>أخبارنا</h2>
+      <p>آخر أخبار المجمع وفعالياته</p>
+    </div>
+    <div class="news-grid">
+      <article class="news-card"><div class="news-img"><img src="assets/news-mou.jpg" alt="عقد شراكة بين الغرفة التجارية بالمخواة ومجمع الأطباء المختصون الطبي" loading="lazy"></div><div class="news-body"><span class="news-date"><svg class="i"><use href="#i-clock"/></svg>11 نوفمبر 2026</span><h3>توقيع مذكرة شراكة وتعاون مع غرفة المخواة</h3><p>وقّع المجمع مذكرة شراكة وتعاون مع الغرفة التجارية بالمخواة، بحضور رئيس مجلس إدارة الغرفة وأمينها العام والمدير التنفيذي للمجمع د. منصور جمعان الباشه، لتعزيز التعاون وخدمة المجتمع في محافظة المخواة.</p></div></article>
+      <article class="news-card"><div class="news-img"><img src="assets/news-meeting.jpg" alt="لقاء المدير التنفيذي للمجمع في غرفة المخواة" loading="lazy"></div><div class="news-body"><span class="news-date"><svg class="i"><use href="#i-clock"/></svg>11 نوفمبر 2026</span><h3>لقاء مع رئيس مجلس إدارة غرفة المخواة</h3><p>استقبل رئيس مجلس إدارة غرفة المخواة أ. أحمد سعيد الخرش المدير التنفيذي للمجمع د. منصور جمعان الباشه، وبحث الجانبان سبل التعاون المشترك وفرص الشراكة.</p></div></article>
+      <article class="news-card"><div class="news-img"><img src="assets/news-forum.jpg" alt="اللقاء المفتوح لرجال وسيدات الأعمال والمستثمرين بمنطقة الباحة" loading="lazy"></div><div class="news-body"><span class="news-date"><svg class="i"><use href="#i-clock"/></svg>7 أكتوبر 2024</span><h3>مشاركة المجمع في اللقاء المفتوح بمنطقة الباحة</h3><p>شارك المجمع في اللقاء المفتوح لرجال وسيدات الأعمال والمستثمرين بمنطقة الباحة، بدعوة من غرفة المخواة.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="book">
+  <div class="plus-bg"></div>
+  <div class="wrap">
+    <form class="form" id="form">
+      <h2>احجز موعدك</h2>
+      <p class="sub">املأ البيانات وسيصل طلبك إلى فريقنا عبر واتساب</p>
+      <div class="field"><label for="fName">الاسم</label><input id="fName" type="text" placeholder="اكتب اسمك" required autocomplete="name"></div>
+      <div class="field"><label for="fPhone">رقم الجوال</label><input id="fPhone" type="tel" placeholder="05xxxxxxxx" required autocomplete="tel"></div>
+      <div class="field"><label for="fDept">العيادة أو القسم</label>
+        <select id="fDept">
+          <option value="طب الطوارئ">طب الطوارئ</option>
+          <option value="عيادة الطب العام">عيادة الطب العام</option>
+          <option value="عيادة الأطفال">عيادة الأطفال</option>
+          <option value="عيادة النساء والولادة">عيادة النساء والولادة</option>
+          <option value="عيادة الباطنية">عيادة الباطنية</option>
+          <option value="عيادة الجلدية">عيادة الجلدية</option>
+          <option value="عيادة التجميل والليزر">عيادة التجميل والليزر</option>
+          <option value="عيادة الأسنان">عيادة الأسنان</option>
+          <option value="قسم الأشعة">قسم الأشعة</option>
+          <option value="قسم المختبر">قسم المختبر</option>
+          <option value="قسم الزيارات المنزلية">قسم الزيارات المنزلية</option>
+          <option value="قسم فحص العمالة">قسم فحص العمالة</option>
+        </select>
+      </div>
+      <div class="field"><label for="fNotes">ملاحظات (اختياري)</label><textarea id="fNotes" placeholder="الوقت المناسب لك أو تفاصيل الحالة"></textarea></div>
+      <button class="btn" type="submit">أرسل طلب الحجز عبر واتساب</button>
+      <p class="note">ستُفتح محادثة واتساب برسالة جاهزة فيها بياناتك</p>
+      <div class="wa" id="wa">رسالة الحجز جاهزة، اضغط لفتحها في واتساب.<br><a class="btn" id="waLink" href="https://wa.me/966534097432" target="_blank" rel="noopener">فتح واتساب</a></div>
+    </form>
+
+    <div class="contact" id="contact">
+      <h2>تواصل معنا</h2>
+      <p class="sub">يسعدنا تواصلك معنا بإحدى الطرق التالية</p>
+      <ul>
+        <li><span class="ic"><svg class="i"><use href="#i-phone"/></svg></span><a href="tel:+966177227911"><small>للحجز اتصال</small><b dir="ltr">017 722 7911</b></a></li>
+        <li><span class="ic"><svg class="i"><use href="#i-chat"/></svg></span><a href="https://wa.me/966534097432" target="_blank" rel="noopener"><small>للحجز واتساب</small><b dir="ltr">053 409 7432</b></a></li>
+        <li><span class="ic"><svg class="i"><use href="#i-clock"/></svg></span><span><small>الطوارئ</small><b>على مدار الساعة</b></span></li>
+        <li><span class="ic"><svg class="i"><use href="#i-pin"/></svg></span><a href="https://maps.app.goo.gl/FYp6KG22RcmScSBt5" target="_blank" rel="noopener"><small>الموقع: محافظة المخواة، منطقة الباحة</small><b>افتح الموقع في خرائط قوقل</b></a></li>
+      </ul>
+      <h3 class="follow">تابعنا</h3>
+      <div class="social" aria-label="حساباتنا على وسائل التواصل">
+        <a href="https://snapchat.com/t/P9T9ve3y" target="_blank" rel="noopener" aria-label="سناب شات"><svg class="i"><use href="#i-snap"/></svg></a>
+        <a href="https://www.tiktok.com/@sdc_complex" target="_blank" rel="noopener" aria-label="تيك توك"><svg class="i"><use href="#i-tiktok"/></svg></a>
+        <a href="https://www.instagram.com/sdc_complex" target="_blank" rel="noopener" aria-label="انستقرام"><svg class="i"><use href="#i-insta"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo-full.png" alt="مجمع الأطباء المختصون الطبي">
+    <ul>
+      <li><a href="#home">الرئيسية</a></li>
+      <li><a href="#about">نبذة عنا</a></li>
+      <li><a href="#clinics">العيادات والأقسام</a></li>
+        <li><a href="#offers">العروض</a></li>
+      <li><a href="#team">كوادرنا</a></li>
+      <li><a href="#partners">شراكاتنا</a></li>
+        <li><a href="#insurance">التأمين</a></li>
+        <li><a href="#news">أخبارنا</a></li>
+      <li><a href="#book">احجز موعدك</a></li>
+      <li><a href="#contact">تواصل معنا</a></li>
+    </ul>
+    <div class="social light" aria-label="حساباتنا على وسائل التواصل">
+        <a href="https://snapchat.com/t/P9T9ve3y" target="_blank" rel="noopener" aria-label="سناب شات"><svg class="i"><use href="#i-snap"/></svg></a>
+        <a href="https://www.tiktok.com/@sdc_complex" target="_blank" rel="noopener" aria-label="تيك توك"><svg class="i"><use href="#i-tiktok"/></svg></a>
+        <a href="https://www.instagram.com/sdc_complex" target="_blank" rel="noopener" aria-label="انستقرام"><svg class="i"><use href="#i-insta"/></svg></a>
+      </div>
+    <div class="bottom">جميع الحقوق محفوظة <span dir="ltr">SGH.TICH</span></div>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/966534097432" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.7 14.7 0 0 0 5.7 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4z"/></svg></a>
+
+<script>
+{
+
+  const I18N = {"مجمع الأطباء المختصون الطبي": "Specialist Doctors Medical Complex", "Specialist Doctors Medical Complex": "مجمع الأطباء المختصون الطبي", "القائمة الرئيسية": "Main menu", "فتح القائمة": "Open menu", "الرئيسية": "Home", "نبذة عنا": "About us", "العيادات والأقسام": "Clinics & Departments", "كوادرنا": "Our Team", "شراكاتنا": "Partnerships", "احجز موعدك": "Book an appointment", "تواصل معنا": "Contact us", "مجمع الأطباء": "", "المختصون": "Specialist", "الطبي": "Doctors Medical Complex", "حلول طبية متكاملة في محافظة المخواة: قسم طوارئ يعمل على مدار الساعة، وعيادات وأقسام متخصصة تحت سقف واحد، بإشراف نخبة من الأطباء المتخصصين.": "Integrated medical care in Al-Mikhwah: a 24-hour emergency department and specialised clinics and departments under one roof, led by a select team of specialist doctors.", "ساعة طوارئ": "hours of emergency care", "عيادة وقسمًا": "clinics & departments", "محافظة المخواة": "Al-Mikhwah Governorate", "شعار مجمع الأطباء المختصون الطبي": "Specialist Doctors Medical Complex logo", "طوارئ 24/7": "Emergency 24/7", "استقبال الحالات في أي وقت": "Patients received at any time", "زيارات منزلية": "Home visits", "رعاية طبية في بيتك": "Medical care in your home", "نبذة عن مجمع الأطباء": "About the Complex", "فريق طبي بخبرات عالية، وتجهيزات حديثة، وخدمات متكاملة": "An experienced medical team, modern equipment and integrated services", "منشأة صحية خاصة متكاملة في محافظة المخواة بمنطقة الباحة، يضم نخبة من الأطباء المتخصصين، ويقدّم خدماته للأفراد والأسر والشركات والمؤسسات.": "is an integrated private healthcare facility in Al-Mikhwah Governorate, Al-Baha Region. It brings together a select team of specialist doctors and serves individuals, families, companies and institutions.", "رؤيتنا": "Our Vision", "التميز والابتكار في تقديم الخدمات الطبية بمستوى عالمي، وبناء علاقات وطيدة مع المجتمع المحلي بقطاعيه الحكومي والخاص.": "Excellence and innovation in delivering world-class medical services, and building strong ties with the local community across its public and private sectors.", "رسالتنا": "Our Mission", "تقديم أعلى مستوى من الرعاية الصحية المتخصصة بجودة عالية، وتطوير مهارات الطاقم الطبي لخلق روح الإبداع والتعاون.": "Providing the highest level of specialised, high-quality healthcare, and developing our medical staff's skills to foster creativity and collaboration.", "قيمنا": "Our Values", "المريض أولًا، النزاهة والشفافية، الجودة والإبداع، الشراكة والتعاون.": "Patients first, integrity and transparency, quality and creativity, partnership and collaboration.", "عيادات وأقسام طبية متخصصة تغطي احتياجاتك واحتياجات أسرتك": "Specialised clinics and departments that cover your needs and your family's", "طب الطوارئ": "Emergency Medicine", "استقبال الحالات الطارئة والإسعافية على مدار الساعة طوال أيام الأسبوع، مع تقييم سريع وتدخل طبي فوري.": "Emergency and urgent cases received around the clock, seven days a week, with rapid assessment and immediate medical care.", "تواصل معنا الآن": "Contact us now", "عيادة الأطفال": "Paediatrics Clinic", "رعاية صحية للأطفال وحديثي الولادة، من الفحص الدوري ومتابعة النمو إلى علاج الأمراض الشائعة.": "Healthcare for children and newborns, from routine check-ups and growth monitoring to treating common illnesses.", "عيادة النساء والولادة": "Obstetrics & Gynaecology Clinic", "متابعة الحمل والولادة ورعاية صحة المرأة في مختلف مراحلها.": "Pregnancy and childbirth follow-up, and women's health care at every stage of life.", "عيادة الباطنية": "Internal Medicine Clinic", "تشخيص ومتابعة الأمراض المزمنة مثل السكري والضغط، وأمراض الجهاز الهضمي.": "Diagnosis and follow-up of chronic conditions such as diabetes and blood pressure, and digestive disorders.", "عيادة الجلدية": "Dermatology Clinic", "تشخيص وعلاج أمراض الجلد والشعر والأظافر.": "Diagnosis and treatment of skin, hair and nail conditions.", "عيادة التجميل والليزر": "Cosmetic & Laser Clinic", "جلسات الليزر وعلاجات البشرة التجميلية بإشراف طبي متخصص.": "Laser sessions and cosmetic skin treatments under specialist medical supervision.", "عيادة الأسنان": "Dental Clinic", "علاج الأسنان وتجميلها والعناية بصحة الفم للكبار والصغار.": "Dental treatment, cosmetic dentistry and oral health care for adults and children.", "قسم الأشعة": "Radiology Department", "تصوير طبي تشخيصي يساعد الأطباء على الوصول إلى تشخيص دقيق.": "Diagnostic medical imaging that helps doctors reach an accurate diagnosis.", "قسم المختبر": "Laboratory Department", "تحاليل طبية شاملة بنتائج دقيقة وسريعة.": "Comprehensive medical tests with accurate, fast results.", "قسم الزيارات المنزلية": "Home Visits Department", "رعاية طبية في منزل المريض لكبار السن ومن يصعب عليهم الحضور.": "Medical care at the patient's home for the elderly and those who find it hard to visit.", "قسم فحص العمالة": "Workforce Screening Department", "فحص العمالة الوافدة والعاملين في الأغذية بسرعة وكفاءة، مع خدمات خاصة للشركات.": "Fast, efficient screening for expatriate workers and food handlers, with dedicated services for companies.", "احجز موعدًا": "Book now", "اطلب زيارة": "Request a visit", "نخبة من الأطباء المتخصصين والكوادر الطبية في خدمتك": "A select team of specialist doctors and medical staff at your service", "من الكوادر الطبية في المجمع": "A member of the Complex's medical staff", "اسم الطبيب": "Doctor's name", "التخصص": "Specialty", "صورة الطبيب": "Doctor's photo", "السابق": "Previous", "التالي": "Next", "شراكات نعتز بها": "Partnerships We Value", "جهات نفخر بشراكتنا المجتمعية معها": "Organisations we are proud to partner with in serving our community", "الغرفة التجارية بالمخواة": "Al-Mikhwah Chamber of Commerce", "املأ البيانات وسيصل طلبك إلى فريقنا عبر واتساب": "Fill in your details and your request will reach our team on WhatsApp", "الاسم": "Name", "اكتب اسمك": "Enter your name", "رقم الجوال": "Mobile number", "العيادة أو القسم": "Clinic or department", "ملاحظات (اختياري)": "Notes (optional)", "الوقت المناسب لك أو تفاصيل الحالة": "Preferred time or details of the case", "أرسل طلب الحجز عبر واتساب": "Send booking request via WhatsApp", "ستُفتح محادثة واتساب برسالة جاهزة فيها بياناتك": "A WhatsApp chat will open with a ready message containing your details", "رسالة الحجز جاهزة، اضغط لفتحها في واتساب.": "Your booking message is ready. Tap to open it in WhatsApp.", "فتح واتساب": "Open WhatsApp", "يسعدنا تواصلك معنا بإحدى الطرق التالية": "We are happy to hear from you through any of the following", "للحجز اتصال": "Bookings by phone", "للحجز واتساب": "Bookings by WhatsApp", "الطوارئ": "Emergency", "على مدار الساعة": "Around the clock", "الموقع: محافظة المخواة، منطقة الباحة": "Location: Al-Mikhwah Governorate, Al-Baha Region", "افتح الموقع في خرائط قوقل": "Open in Google Maps", "تابعنا": "Follow us", "حساباتنا على وسائل التواصل": "Our social media accounts", "سناب شات": "Snapchat", "تيك توك": "TikTok", "انستقرام": "Instagram", "تواصل عبر واتساب": "Chat on WhatsApp", "جميع الحقوق محفوظة": "All rights reserved", "شرطة محافظة المخواة": "Al-Mikhwah Police", "إمارة محافظة المخواة": "Al-Mikhwah Governorate Emirate", "مرور محافظة المخواة": "Al-Mikhwah Traffic Department", "جوازات محافظة المخواة": "Al-Mikhwah Passports Department", "بلدية محافظة المخواة": "Al-Mikhwah Municipality", "شركة المياه الوطنية بمحافظة المخواة": "National Water Company, Al-Mikhwah", "النيابة العامة بمحافظة المخواة": "Public Prosecution, Al-Mikhwah", "مكتب التعليم بمحافظة المخواة": "Education Office, Al-Mikhwah", "جمعية رافق لرعاية الأيتام بالمخواة": "Rafq Orphan Care Society, Al-Mikhwah", "التأمين": "Insurance", "شركات التأمين": "Insurance Companies", "نستقبل حاملي بطاقات التأمين الطبي من الشركات التالية": "We accept medical insurance cardholders from the following companies", "التعاونية": "Tawuniya", "بوبا العربية": "Bupa Arabia", "ميدغلف": "MedGulf", "للاستفسار عن تغطية بطاقتك تواصل معنا قبل زيارتك": "To check your card's coverage, contact us before your visit", "الدكتورة هبة عبدالله": "Dr. Heba Abdullah", "الدكتورة فاطمة ابو العنين": "Dr. Fatima Abu Al-Enein", "دكتور عيسى الكيلاني": "Dr. Eisa Al-Kilani", "دكتور أحمد الحواتي": "Dr. Ahmed Al-Hawati", "الدكتور فرحات فايز": "Dr. Farhat Fayez", "الدكتورة ناهد المحمدي": "Dr. Nahed Al-Mohammadi", "دكتور عمر عبدالعزيز": "Dr. Omar Abdulaziz", "عيادة الطب العام": "General Medicine Clinic", "عيادة النساء و الولادة": "Obstetrics & Gynaecology Clinic", "اخصائية الباطنة العامة والحالات الحرجة والكبد والجهاز الهضمي": "Specialist in general internal medicine, critical care, liver and digestive diseases", "10 سنوات من الخبرة": "10 years of experience", "أخصائية الاطفال وحديثي الولادة": "Paediatrics and newborn care specialist", "خبرة لأكثر من 15 عام": "Over 15 years of experience", "زمالة بريطانية في الجراحة العامة": "British Fellowship in General Surgery", "خبرة أكثر من 20 عام": "Over 20 years of experience", "خبرة 20 عام في الطب العام و الطواريء": "20 years of experience in general and emergency medicine", "طب وجراحة الفم و الأسنان": "Oral and dental medicine and surgery", "خبرة اكثر من 17 عام": "Over 17 years of experience", "أخصائية نساء وتوليد": "Obstetrics and gynaecology specialist", "بكالوريوس طب وجراحة": "Bachelor of Medicine and Surgery", "خبرة أكثر من 15 عام": "Over 15 years of experience", "ماجستير مختبرات طبية": "Master's in Medical Laboratory Sciences", "خبرة اكثر من 20 عام": "Over 20 years of experience", "فحص وتشخيص وعلاج الحالات المرضية الشائعة للكبار والصغار.": "Examination, diagnosis and treatment of common conditions for adults and children.", "العروض": "Offers", "أخبارنا": "Our News", "عروض وباقات المجمع": "The Complex's offers and packages", "عروض قادمة قريبًا": "Offers coming soon", "قريبًا عروض نهاية العام": "Coming soon: End-of-year offers", "عقد شراكة بين الغرفة التجارية بالمخواة ومجمع الأطباء المختصون الطبي": "Partnership signing between Al-Mikhwah Chamber of Commerce and Specialist Doctors Medical Complex", "11 نوفمبر 2026": "11 November 2026", "توقيع مذكرة شراكة وتعاون مع غرفة المخواة": "Partnership and cooperation MoU signed with Al-Mikhwah Chamber of Commerce", "وقّع المجمع مذكرة شراكة وتعاون مع الغرفة التجارية بالمخواة، بحضور رئيس مجلس إدارة الغرفة وأمينها العام والمدير التنفيذي للمجمع د. منصور جمعان الباشه، لتعزيز التعاون وخدمة المجتمع في محافظة المخواة.": "The Complex signed a partnership and cooperation memorandum with Al-Mikhwah Chamber of Commerce, attended by the Chamber's Chairman and Secretary-General and the Complex's Executive Director, Dr. Mansour Jumaan Al-Basha, to strengthen cooperation and serve the community in Al-Mikhwah.", "لقاء المدير التنفيذي للمجمع في غرفة المخواة": "The Complex's Executive Director meeting at Al-Mikhwah Chamber of Commerce", "لقاء مع رئيس مجلس إدارة غرفة المخواة": "Meeting with the Chairman of Al-Mikhwah Chamber of Commerce", "استقبل رئيس مجلس إدارة غرفة المخواة أ. أحمد سعيد الخرش المدير التنفيذي للمجمع د. منصور جمعان الباشه، وبحث الجانبان سبل التعاون المشترك وفرص الشراكة.": "The Chairman of Al-Mikhwah Chamber of Commerce, Mr. Ahmed Saeed Al-Kharash, received the Complex's Executive Director, Dr. Mansour Jumaan Al-Basha, and both sides discussed ways of working together and partnership opportunities.", "اللقاء المفتوح لرجال وسيدات الأعمال والمستثمرين بمنطقة الباحة": "Open meeting for businessmen, businesswomen and investors in Al-Baha Region", "7 أكتوبر 2024": "7 October 2024", "مشاركة المجمع في اللقاء المفتوح بمنطقة الباحة": "The Complex takes part in the open meeting in Al-Baha Region", "شارك المجمع في اللقاء المفتوح لرجال وسيدات الأعمال والمستثمرين بمنطقة الباحة، بدعوة من غرفة المخواة.": "The Complex took part in the open meeting for businessmen, businesswomen and investors in Al-Baha Region, at the invitation of Al-Mikhwah Chamber of Commerce.", "تابعونا لمعرفة أحدث العروض": "Follow us to hear about our latest offers", "آخر أخبار المجمع وفعالياته": "The Complex's latest news and events", "أخبار قادمة قريبًا": "News coming soon", "تابعونا لمعرفة آخر أخبار المجمع": "Follow us for the Complex's latest news", "ولاء": "Walaa", "تكافل الراجحي": "Al Rajhi Takaful"};
+  const META = {
+    ar: {title: document.title, btn: 'English', btnLang: 'en'},
+    en: {title: 'Specialist Doctors Medical Complex | Al-Mikhwah', btn: 'العربية', btnLang: 'ar'}
+  };
+  const textItems = [], attrItems = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: n => n.parentElement.closest('script,style,svg,[data-noi18n]') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+  });
+  for (let n; (n = walker.nextNode());) {
+    const key = n.nodeValue.trim();
+    if (key && Object.prototype.hasOwnProperty.call(I18N, key)) textItems.push({n, ar: n.nodeValue, en: n.nodeValue.replace(key, I18N[key])});
+  }
+  document.querySelectorAll('[placeholder],[aria-label],[alt]').forEach(el => {
+    if (el.closest('[data-noi18n]')) return;
+    ['placeholder', 'aria-label', 'alt'].forEach(a => {
+      const v = el.getAttribute(a);
+      if (v && Object.prototype.hasOwnProperty.call(I18N, v.trim())) attrItems.push({el, a, ar: v, en: I18N[v.trim()]});
+    });
+  });
+  let lang = 'ar';
+  const setLang = l => {
+    lang = l;
+    const root = document.documentElement;
+    root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr';
+    textItems.forEach(t => { t.n.nodeValue = t[l]; });
+    attrItems.forEach(t => { t.el.setAttribute(t.a, t[l]); });
+    document.title = META[l].title;
+    const btn = document.getElementById('langBtn');
+    btn.querySelector('span').textContent = META[l].btn;
+    btn.setAttribute('lang', META[l].btnLang);
+    btn.setAttribute('aria-label', l === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
+    try { localStorage.setItem('sdc-lang', l); } catch (e) {}
+    window.dispatchEvent(new Event('resize'));
+  };
+  document.getElementById('langBtn').addEventListener('click', () => setLang(lang === 'ar' ? 'en' : 'ar'));
+  const nav = document.getElementById('nav');
+  const burger = document.getElementById('burger');
+  burger.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  }));
+
+  const header = document.getElementById('top');
+  const onScroll = () => header.classList.toggle('solid', window.scrollY > 20);
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  const links = Array.from(nav.querySelectorAll('a'));
+  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+    });
+  }, {rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(s => spy.observe(s));
+
+  const dept = document.getElementById('fDept');
+  document.querySelectorAll('[data-dept]').forEach(a => a.addEventListener('click', () => { dept.value = a.dataset.dept; }));
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-slider]').forEach(sl => {
+    const track = sl.querySelector('.track');
+    const slides = Array.from(track.children);
+    const dotsBox = sl.querySelector('[data-dots]');
+    let idx = 0, timer = null, paused = false;
+    const pv = () => parseInt(getComputedStyle(sl).getPropertyValue('--pv')) || 1;
+    const max = () => Math.max(0, slides.length - pv());
+    const buildDots = () => {
+      dotsBox.innerHTML = '';
+      for (let k = 0; k <= max(); k++) {
+        const b = document.createElement('button');
+        b.setAttribute('aria-label', 'الشريحة ' + (k + 1));
+        b.addEventListener('click', () => { go(k); restart(); });
+        dotsBox.appendChild(b);
+      }
+    };
+    const go = k => {
+      const m = max();
+      idx = k > m ? 0 : (k < 0 ? m : k);
+      const step = slides[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
+      const rtl = document.documentElement.dir !== 'ltr';
+      track.style.transform = 'translateX(' + (rtl ? 1 : -1) * idx * step + 'px)';
+      Array.from(dotsBox.children).forEach((d, n) => d.setAttribute('aria-current', n === idx ? 'true' : 'false'));
+    };
+    const restart = () => {
+      clearInterval(timer);
+      if (!reduce) timer = setInterval(() => { if (!paused && !document.hidden) go(idx + 1); }, 3500);
+    };
+    sl.querySelector('[data-next]').addEventListener('click', () => { go(idx + 1); restart(); });
+    sl.querySelector('[data-prev]').addEventListener('click', () => { go(idx - 1); restart(); });
+    sl.addEventListener('mouseenter', () => { paused = true; });
+    sl.addEventListener('mouseleave', () => { paused = false; });
+    sl.addEventListener('focusin', () => { paused = true; });
+    sl.addEventListener('focusout', () => { paused = false; });
+    let x0 = null;
+    sl.addEventListener('pointerdown', e => { x0 = e.clientX; });
+    sl.addEventListener('pointerup', e => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0; x0 = null;
+      const rtl = document.documentElement.dir !== 'ltr';
+      if (Math.abs(dx) > 40) { go(idx + ((dx > 0) === rtl ? 1 : -1)); restart(); }
+    });
+    let lastPv = pv();
+    window.addEventListener('resize', () => {
+      if (pv() !== lastPv) { lastPv = pv(); buildDots(); }
+      go(Math.min(idx, max()));
+    });
+    buildDots(); go(0); restart();
+  });
+
+  const WHATSAPP_NUMBER = '966534097432';
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    const deptName = dept.options[dept.selectedIndex].text;
+    const L = lang === 'en'
+      ? ['Hello, I would like to book an appointment at Specialist Doctors Medical Complex.', 'Name: ', 'Mobile: ', 'Clinic or department: ', 'Notes: ']
+      : ['مرحبًا، أرغب في حجز موعد في مجمع الأطباء المختصون الطبي.', 'الاسم: ', 'رقم الجوال: ', 'العيادة أو القسم: ', 'ملاحظات: '];
+    const lines = [L[0], L[1] + v('fName'), L[2] + v('fPhone'), L[3] + deptName];
+    if (v('fNotes')) lines.push(L[4] + v('fNotes'));
+    const link = document.getElementById('waLink');
+    link.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
+    document.getElementById('wa').classList.add('show');
+    link.focus();
+  });
+  try { if (localStorage.getItem('sdc-lang') === 'en') setLang('en'); } catch (e) {}
+}
+</script>
+</body>
+</html>
