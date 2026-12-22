@@ -568,6 +568,8 @@ function buildSlides(){
     if(extra.length)others.push(extra.shift());
     if(tips.length)others.push(tips.shift());
   }
+  // insurance companies shown a second time in each round
+  if(DATA.insurers&&DATA.insurers.length)others.push(['insurers',DATA.insurers]);
   var docs=[];for(i=0;i<DATA.doctors.length;i++)docs.push(['doctor',DATA.doctors[i]]);
   var n=Math.max(docs.length,others.length);
   for(i=0;i<n;i++){if(docs[i])seq.push(docs[i]);if(others[i])seq.push(others[i]);}
