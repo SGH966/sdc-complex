@@ -11,6 +11,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 
 <script>
+/* اتجاه الشاشة: تلقائي حسب المقاس، أو بالرابط ?layout=portrait (طولي) أو ?layout=landscape (عرضي) */
+(function(){
+  /* إذا كان التلفاز مقلوبًا جسديًا والمتصفح لا يدور، يدور المحتوى 90 درجة؛ أضف &rotate=left لتدويره للجهة الأخرى */
+  var m=/[?&]layout=(portrait|landscape)/.exec(location.search),f=m?m[1]:null;
+  var left=/[?&]rotate=left/.test(location.search);
+  function set(){
+    var vp=window.innerHeight>window.innerWidth,p=f?f==='portrait':vp,c=p?'pt':'ls';
+    if(f&&p!==vp)c+=left?' rotl':' rot';
+    document.documentElement.className=c;
+  }
+  set();
+  window.addEventListener('resize',set);
+})();
+</script>
+<script>
 /* =====================================================================
    محتوى الشاشة: عدّل هنا فقط
    - كل قسم قائمة. أضف عنصرًا جديدًا بنفس الشكل، أو احذف عنصرًا.
@@ -305,37 +320,43 @@ img{display:block}
 .hint{position:fixed;bottom:calc(var(--u)*10);left:50%;-webkit-transform:translateX(-50%);transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;padding:calc(var(--u)*1) calc(var(--u)*2.4);border-radius:999px;font-size:calc(var(--u)*2);transition:opacity .6s;z-index:5}
 .hint.gone{opacity:0;pointer-events:none}
 
-/* ---------- portrait screens ---------- */
-@media (orientation:portrait){
-  .screen{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"top" "stage" "side" "tick"}
-  .top{flex-wrap:wrap}
-  .side>*+*{margin-top:0}
-  .brand{flex:1 1 100%;justify-content:center;margin:0 0 calc(var(--u)*1.2)}
-  .dates{text-align:right;margin-left:auto}
-  .side{display:grid;grid-template-columns:calc(var(--u)*34) minmax(0,1fr);grid-gap:calc(var(--u)*1.6);gap:calc(var(--u)*1.6)}
-  .wx{grid-template-columns:1fr;justify-items:center;text-align:center;grid-gap:calc(var(--u)*.6);gap:calc(var(--u)*.6)}
-  .wx svg{width:calc(var(--u)*8);height:calc(var(--u)*8)}
-  .wx .city{justify-content:space-around}
-  .plist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:calc(var(--u)*.8);gap:calc(var(--u)*.8)}
-  .plist li{flex-direction:column;padding:calc(var(--u)*.8);background:var(--pbg)}
-  .plist li.on{background:var(--p)}
-  .credit{display:none}
-  .slide{padding:calc(var(--u)*4) calc(var(--u)*3.6)}
-  .doc{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;grid-gap:calc(var(--u)*3);gap:calc(var(--u)*3);text-align:center}
-  .doc .ph{height:100%;width:62%;justify-self:center}
-  .doc ul{justify-items:center}
-  .doc li{padding-right:0}
-  .doc li::before{display:none}
-  .doc .mark{justify-content:center;margin-top:calc(var(--u)*2.4)}
-  .tip{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;align-content:center}
-  .tip p{max-width:none}
-  .offer.img{grid-template-columns:minmax(0,1fr);text-align:center}
-  .offer.img .price{justify-content:center}
-  .topic{grid-template-columns:minmax(0,1fr);align-content:center;grid-gap:calc(var(--u)*2);gap:calc(var(--u)*2)}
-  .topic .ic{width:calc(var(--u)*13);height:calc(var(--u)*13)}
-  .grid12{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ins{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
+/* ---------- rotated screen (forced layout on a screen that reports the other direction) ---------- */
+html.rot .screen,html.rotl .screen{position:absolute;top:0;left:0;width:100vh;height:100vw}
+html.rot .screen{-webkit-transform-origin:0 0;transform-origin:0 0;-webkit-transform:translateX(100vw) rotate(90deg);transform:translateX(100vw) rotate(90deg)}
+html.rotl .screen{-webkit-transform-origin:0 0;transform-origin:0 0;-webkit-transform:translateY(100vh) rotate(-90deg);transform:translateY(100vh) rotate(-90deg)}
+html.rot .hint,html.rotl .hint{display:none}
+
+/* ---------- portrait screens (html.pt is set by the script in the head) ---------- */
+html.pt .screen{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"top" "stage" "side" "tick"}
+html.pt .top{flex-wrap:wrap}
+html.pt .side>*+*{margin-top:0}
+html.pt .brand{flex:1 1 100%;justify-content:center;margin:0 0 calc(var(--u)*1.2)}
+html.pt .dates{text-align:right;margin-left:auto}
+html.pt .side{display:grid;grid-template-columns:calc(var(--u)*34) minmax(0,1fr);grid-gap:calc(var(--u)*1.6);gap:calc(var(--u)*1.6)}
+html.pt .wx{grid-template-columns:1fr;justify-items:center;text-align:center;grid-gap:calc(var(--u)*.6);gap:calc(var(--u)*.6)}
+html.pt .wx svg{width:calc(var(--u)*8);height:calc(var(--u)*8)}
+html.pt .wx .city{justify-content:space-around}
+html.pt .plist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:calc(var(--u)*.8);gap:calc(var(--u)*.8)}
+html.pt .plist li{flex-direction:column;padding:calc(var(--u)*.8);background:var(--pbg)}
+html.pt .plist li.on{background:var(--p)}
+html.pt .credit{display:none}
+html.pt .slide{padding:calc(var(--u)*4) calc(var(--u)*3.6)}
+html.pt .doc{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;grid-gap:calc(var(--u)*3);gap:calc(var(--u)*3);text-align:center}
+html.pt .doc .ph{height:100%;width:62%;justify-self:center}
+html.pt .doc ul{justify-items:center}
+html.pt .doc li{padding-right:0}
+html.pt .doc li::before{display:none}
+html.pt .doc .mark{justify-content:center;margin-top:calc(var(--u)*2.4)}
+html.pt .tip{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;align-content:center}
+html.pt .tip p{max-width:none}
+html.pt .offer.img{grid-template-columns:minmax(0,1fr);text-align:center}
+html.pt .offer.img .price{justify-content:center}
+html.pt .topic{grid-template-columns:minmax(0,1fr);align-content:center;grid-gap:calc(var(--u)*2);gap:calc(var(--u)*2)}
+html.pt .topic .ic{width:calc(var(--u)*13);height:calc(var(--u)*13)}
+html.pt .grid12{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.pt .ins{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+
 @media (prefers-reduced-motion:reduce){.slide{transition:opacity .3s}.slide,.slide.out{transform:none}}
 </style>
 </head>
