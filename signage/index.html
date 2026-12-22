@@ -45,22 +45,31 @@ var DATA = {
     { title: "قريبًا عروض نهاية العام", text: "تابعونا لمعرفة أحدث العروض والباقات" }
   ],
 
+  // صور تثقيفية من حساب المجمع (تظهر كاملة على الشاشة)
+  imageSeconds: 12,               // مدة عرض كل صورة بالثواني
+  images: [
+    { src: "assets/edu-01.jpg", title: "تعليمات قبل التحاليل" },
+    { src: "assets/edu-02.jpg", title: "ارتجاع المريء" },
+    { src: "assets/edu-03.jpg", title: "الغدة الدرقية" },
+    { src: "assets/edu-04.jpg", title: "مرض السكري" },
+    { src: "assets/edu-05.jpg", title: "الفحص الدوري" },
+    { src: "assets/edu-06.jpg", title: "صحة الفم والأسنان" },
+    { src: "assets/edu-07.jpg", title: "المضاد الحيوي" },
+    { src: "assets/edu-08.jpg", title: "الإنفلونزا" },
+    { src: "assets/edu-09.jpg", title: "الهيدرافيشل" },
+    { src: "assets/edu-10.jpg", title: "التقشير البارد" },
+    { src: "assets/edu-11.jpg", title: "الديرمابن والخلايا الجذعية" },
+    { src: "assets/edu-12.jpg", title: "البلازما للوجه" }
+  ],
+
   // مواد تثقيفية (معلومات صحية عامة)
   tips: [
     { icon: "hand",  title: "اغسل يديك جيدًا",
       text: "اغسل يديك بالماء والصابون لمدة 20 ثانية على الأقل، خاصة قبل الأكل وبعد استخدام دورة المياه. هي من أبسط طرق الوقاية من العدوى." },
-    { icon: "shield", title: "لقاح الإنفلونزا الموسمية",
-      text: "يُنصح بأخذ لقاح الإنفلونزا كل عام، خاصة لكبار السن والحوامل وأصحاب الأمراض المزمنة. اسأل طبيبك إن كان مناسبًا لك." },
     { icon: "heart", title: "افحص ضغط الدم بانتظام",
       text: "ارتفاع ضغط الدم قد لا يسبب أي أعراض. قياسه بانتظام يساعد على اكتشافه مبكرًا والسيطرة عليه." },
     { icon: "drop",  title: "اشرب الماء بانتظام",
       text: "احرص على شرب الماء طوال اليوم، وأكثر منه في الأجواء الحارة وعند بذل مجهود بدني." },
-    { icon: "pill",  title: "المضادات الحيوية ليست لكل مرض",
-      text: "المضادات الحيوية لا تعالج نزلات البرد والإنفلونزا لأنها عدوى فيروسية. استخدمها بوصفة الطبيب فقط، وأكمل الجرعة كما وُصفت لك." },
-    { icon: "test",  title: "الفحص المبكر للسكري",
-      text: "الفحص الدوري لسكر الدم يساعد على اكتشاف السكري مبكرًا، خاصة عند وجود تاريخ عائلي للمرض أو زيادة في الوزن." },
-    { icon: "tooth", title: "صحة الفم والأسنان",
-      text: "نظّف أسنانك مرتين يوميًا بمعجون يحتوي على الفلورايد، واستخدم خيط الأسنان، وزر طبيب الأسنان بانتظام." },
     { icon: "child", title: "تطعيمات الأطفال في موعدها",
       text: "الالتزام بجدول التطعيمات الأساسية يحمي طفلك من أمراض خطيرة. احتفظ بسجل التطعيمات وتابع مواعيده." },
     { icon: "walk",  title: "تحرّك كل يوم",
@@ -209,6 +218,10 @@ img{display:block}
 .offer .price s{margin-right:calc(var(--u)*2);font-size:calc(var(--u)*3.6);color:var(--mut)}
 .offer .until{display:inline-block;margin-top:calc(var(--u)*2);background:var(--pl);color:var(--p);border-radius:999px;padding:calc(var(--u)*.6) calc(var(--u)*2.4);font:700 calc(var(--u)*2.4) 'Cairo',sans-serif}
 .offer .logo{width:calc(var(--u)*18);margin:0 auto calc(var(--u)*2)}
+
+/* full image */
+.slide.pic{padding:calc(var(--u)*1.6);background:var(--p3)}
+.slide.pic img{display:block;width:100%;height:100%;object-fit:contain}
 
 /* lists */
 .grid12{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:calc(var(--u)*1.6);gap:calc(var(--u)*1.6);align-content:center}
@@ -546,6 +559,9 @@ var make={
       (o.price?'<div class="price"><b>'+esc(o.price)+'</b>'+(o.old?'<s>'+esc(o.old)+'</s>':'')+'</div>':'')+
       (o.until?'<span class="until">'+esc(o.until)+'</span>':'')+'</div></div>';
   },
+  image:function(m){
+    return '<img src="'+esc(m.src)+'" alt="'+esc(m.title||'')+'">';
+  },
   clinics:function(list){
     return '<span class="tag">عياداتنا وأقسامنا</span><h2 class="ttl">رعاية متكاملة تحت سقف واحد</h2><div class="grid12">'+
       map(list,function(c,i){return '<div class="'+(i===0?'er':'')+'">'+esc(c)+'</div>';})+'</div>';
@@ -562,11 +578,14 @@ function buildSlides(){
   for(i=0;i<DATA.offers.length;i++)offers.push(['offer',DATA.offers[i]]);
   if(DATA.clinics&&DATA.clinics.length)extra.push(['clinics',DATA.clinics]);
   if(DATA.insurers&&DATA.insurers.length)extra.push(['insurers',DATA.insurers]);
-  while(tips.length||offers.length||extra.length){
+  var imgs=[];
+  for(i=0;i<(DATA.images||[]).length;i++)imgs.push(['image',DATA.images[i]]);
+  while(tips.length||offers.length||extra.length||imgs.length){
     if(offers.length)others.push(offers.shift());
+    if(imgs.length)others.push(imgs.shift());
     if(tips.length)others.push(tips.shift());
+    if(imgs.length)others.push(imgs.shift());
     if(extra.length)others.push(extra.shift());
-    if(tips.length)others.push(tips.shift());
   }
   // insurance companies shown a second time in each round
   if(DATA.insurers&&DATA.insurers.length)others.push(['insurers',DATA.insurers]);
@@ -577,7 +596,8 @@ function buildSlides(){
   for(i=0;i<seq.length;i++){
     try{
       var el=document.createElement('section');
-      el.className='slide';
+      el.setAttribute('data-type',seq[i][0]);
+      el.className=base(el);
       el.innerHTML=make[seq[i][0]](seq[i][1]);
       stage.insertBefore(el,bar.parentNode);
       els.push(el);
@@ -585,11 +605,12 @@ function buildSlides(){
   }
   if(els.length)go();
 }
+function base(el){return el.getAttribute('data-type')==='image'?'slide pic':'slide';}
 function go(){
   var prev=els[cur];cur=(cur+1)%els.length;var el=els[cur];
-  if(prev&&prev!==el){prev.className='slide out';setTimeout(function(){if(prev.className==='slide out')prev.className='slide';},1000);}
-  el.className='slide on';
-  var ms=(DATA.seconds||10)*1000;
+  if(prev&&prev!==el){prev.className=base(prev)+' out';setTimeout(function(){if(prev.className===base(prev)+' out')prev.className=base(prev);},1000);}
+  el.className=base(el)+' on';
+  var ms=(el.getAttribute('data-type')==='image'?(DATA.imageSeconds||DATA.seconds||10):(DATA.seconds||10))*1000;
   bar.style.webkitTransition=bar.style.transition='none';
   bar.style.width='0';
   setTimeout(function(){bar.style.webkitTransition=bar.style.transition='width '+ms+'ms linear';bar.style.width='100%';},50);
