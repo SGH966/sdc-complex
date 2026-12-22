@@ -45,21 +45,64 @@ var DATA = {
     { title: "قريبًا عروض نهاية العام", text: "تابعونا لمعرفة أحدث العروض والباقات" }
   ],
 
-  // صور تثقيفية من حساب المجمع (تظهر كاملة على الشاشة)
-  imageSeconds: 12,               // مدة عرض كل صورة بالثواني
-  images: [
-    { src: "assets/edu-01.jpg", title: "تعليمات قبل التحاليل" },
-    { src: "assets/edu-02.jpg", title: "ارتجاع المريء" },
-    { src: "assets/edu-03.jpg", title: "الغدة الدرقية" },
-    { src: "assets/edu-04.jpg", title: "مرض السكري" },
-    { src: "assets/edu-05.jpg", title: "الفحص الدوري" },
-    { src: "assets/edu-06.jpg", title: "صحة الفم والأسنان" },
-    { src: "assets/edu-07.jpg", title: "المضاد الحيوي" },
-    { src: "assets/edu-08.jpg", title: "الإنفلونزا" },
-    { src: "assets/edu-09.jpg", title: "الهيدرافيشل" },
-    { src: "assets/edu-10.jpg", title: "التقشير البارد" },
-    { src: "assets/edu-11.jpg", title: "الديرمابن والخلايا الجذعية" },
-    { src: "assets/edu-12.jpg", title: "البلازما للوجه" }
+  // مواد تثقيفية من حساب المجمع (مكتوبة بتصميم الشاشة)
+  // كل موضوع: tag, icon, title, sub (اختياري), lead (اختياري), items أو groups أو sections, note (اختياري)
+  topicSeconds: 14,               // مدة عرض كل موضوع بالثواني
+  topics: [
+    { tag: "قبل التحاليل", icon: "test", title: "تعليمات مهمة قبل التحاليل",
+      sections: [
+        { h: "تحليل السكر الصائم", t: "صيام كامل عدا الماء لمدة 8 ساعات قبل التحليل." },
+        { h: "تحليل الدهون الشاملة", t: "صيام كامل عدا الماء لمدة 12 ساعة على الأقل و14 ساعة على الأكثر." },
+        { h: "تحليل الدم في البراز", t: "الامتناع 48 ساعة قبل التحليل عن: اللحوم الحمراء والكبدة والفجل، وأدوية الروماتيزم، والأدوية التي تحتوي على الأسبرين أو فيتامين سي أو الحديد أو الكورتيزون، والملينات." }
+      ],
+      note: "لا توقف أي دواء موصوف لك قبل استشارة طبيبك." },
+    { tag: "معلومة صحية", icon: "stomach", title: "ارتجاع المريء",
+      lead: "قد لا يظهر ارتجاع المريء بأعراضه المعتادة، بل في صورة:",
+      items: ["سعال مزمن", "التهابات تنفسية متكررة", "ألم في الحلق", "بحة في الصوت"],
+      note: "إهماله لفترة طويلة قد يرفع خطر الإصابة بسرطان المريء. راجع الطبيب." },
+    { tag: "معلومة صحية", icon: "thyroid", title: "الغدة الدرقية",
+      lead: "اعتلال الغدة الدرقية من الأمراض الشائعة، وقد لا تظهر أعراضه بوضوح.",
+      groups: [
+        { h: "قد تدل على فرط نشاط الغدة", items: ["قلق مستمر", "خفقان", "رعشة في الأطراف"] },
+        { h: "قد تدل على كسل الغدة", items: ["خمول مستمر", "تساقط الشعر", "زيادة الوزن"] }
+      ],
+      note: "بادر بمراجعة الطبيب." },
+    { tag: "معلومة صحية", icon: "meter", title: "مرض السكري",
+      lead: "شخص من كل خمسة أشخاص يعاني من السكري في المملكة العربية السعودية. احمِ نفسك.",
+      groups: [
+        { h: "من مضاعفاته المحتملة", items: ["الجلطة الدماغية", "أمراض القلب", "القدم السكري", "الفشل الكلوي", "فقدان البصر"] }
+      ],
+      note: "إذا كنت مصابًا بالسكري، راجع الطبيب لوضع خطة الغذاء والعلاج المناسبة لك، للمحافظة على مستوى السكر والوقاية من المضاعفات." },
+    { tag: "معلومة صحية", icon: "clip", title: "هل تقوم بإجراء الفحص الدوري؟",
+      lead: "توصي المؤسسات الطبية العالمية بالفحص الطبي المنتظم، لدوره في الاكتشاف المبكر لأمراض مثل:",
+      items: ["ارتفاع ضغط الدم", "السكري", "قصور الشريان التاجي", "السرطان"],
+      note: "الاكتشاف المبكر يحسّن فرص العلاج ويقي من المضاعفات. راجع الطبيب لإجراء الفحص الدوري المناسب لعمرك." },
+    { tag: "معلومة صحية", icon: "tooth", title: "نصائح للحفاظ على صحة الفم والأسنان",
+      items: ["نظّف أسنانك مرتين يوميًا على الأقل بمعجون يحتوي على الفلورايد", "استخدم خيط الأسنان كل يوم",
+        "راجع طبيب الأسنان للتنظيف والفحص، ويُفضّل كل 6 أشهر", "استبدل فرشاة أسنانك كل 3 إلى 4 أشهر",
+        "نظّف لسانك بالفرشاة للتخلص من البكتيريا وإنعاش أنفاسك"],
+      one: true },
+    { tag: "معلومة صحية", icon: "pill", title: "المضاد الحيوي",
+      lead: "يُؤخذ عند الضرورة فقط، مع الالتزام بإرشادات الطبيب والصيدلي.", big: true },
+    { tag: "معلومة صحية", icon: "thermo", title: "أعراض ومضاعفات الإنفلونزا",
+      groups: [
+        { h: "الأعراض", items: ["آلام العضلات", "سعال مستمر وجاف", "صداع", "سيلان الأنف", "ارتفاع درجة الحرارة", "التهاب الحلق"] },
+        { h: "مضاعفات محتملة", items: ["التهاب الرئتين", "تسمم الدم", "التهاب الأذن", "التهاب الشعب الهوائية"] }
+      ],
+      note: "قد تكون بعض المضاعفات خطيرة، فراجع الطبيب إذا اشتدت الأعراض." },
+    { tag: "جلدية وتجميل", icon: "face", title: "فوائد الهيدرافيشل",
+      items: ["موازنة مستوى الدهون في البشرة الدهنية", "معالجة آثار الشيخوخة في الجلد", "علاج تصبغات التعرض للشمس",
+        "علاج الخطوط الدقيقة والنتوءات", "علاج حب الشباب", "علاج انسداد المسام", "ترطيب البشرة الجافة", "شد الجلد"] },
+    { tag: "جلدية وتجميل", icon: "sparkle", title: "فوائد التقشير البارد", sub: "جاء الشتاء وجاء وقت التقشير",
+      items: ["علاج المسامات الواسعة", "التقليل من البقع الداكنة وأضرار الشمس", "توحيد لون البشرة والتخلص من فرط التصبغ",
+        "تخفيف البقع الناتجة عن التقدم في العمر", "تخفيف ندبات حب الشباب"], one: true },
+    { tag: "جلدية وتجميل", icon: "face", title: "فوائد الديرمابن والخلايا الجذعية",
+      items: ["تفتيح البقع الداكنة", "توحيد لون البشرة", "علاج التجاعيد", "علاج المسامات الواسعة",
+        "علاج الكلف", "علاج آثار حب الشباب", "علاج الهالات السوداء"] },
+    { tag: "جلدية وتجميل", icon: "sparkle", title: "فوائد البلازما للوجه",
+      items: ["تغذية البشرة وتنشيط الدورة الدموية في الوجه", "منح البشرة النضارة والحيوية",
+        "التخلص من الخطوط الرفيعة وتأخير ظهور التجاعيد وعلامات التقدم في السن",
+        "تحفيز إنتاج الكولاجين لمنح البشرة القوة والتماسك"], one: true }
   ],
 
   // مواد تثقيفية (معلومات صحية عامة)
@@ -69,11 +112,7 @@ var DATA = {
     { icon: "heart", title: "افحص ضغط الدم بانتظام",
       text: "ارتفاع ضغط الدم قد لا يسبب أي أعراض. قياسه بانتظام يساعد على اكتشافه مبكرًا والسيطرة عليه." },
     { icon: "drop",  title: "اشرب الماء بانتظام",
-      text: "احرص على شرب الماء طوال اليوم، وأكثر منه في الأجواء الحارة وعند بذل مجهود بدني." },
-    { icon: "child", title: "تطعيمات الأطفال في موعدها",
-      text: "الالتزام بجدول التطعيمات الأساسية يحمي طفلك من أمراض خطيرة. احتفظ بسجل التطعيمات وتابع مواعيده." },
-    { icon: "walk",  title: "تحرّك كل يوم",
-      text: "المشي السريع 30 دقيقة في معظم أيام الأسبوع يدعم صحة القلب ويساعد على ضبط الوزن والسكر." }
+      text: "احرص على شرب الماء طوال اليوم، وأكثر منه في الأجواء الحارة وعند بذل مجهود بدني." }
   ],
 
   // العيادات والأقسام (من الموقع)
@@ -219,9 +258,28 @@ img{display:block}
 .offer .until{display:inline-block;margin-top:calc(var(--u)*2);background:var(--pl);color:var(--p);border-radius:999px;padding:calc(var(--u)*.6) calc(var(--u)*2.4);font:700 calc(var(--u)*2.4) 'Cairo',sans-serif}
 .offer .logo{width:calc(var(--u)*18);margin:0 auto calc(var(--u)*2)}
 
-/* full image */
-.slide.pic{padding:calc(var(--u)*1.6);background:var(--p3)}
-.slide.pic img{display:block;width:100%;height:100%;object-fit:contain}
+/* topic (education) */
+.topic{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);grid-gap:calc(var(--u)*4);gap:calc(var(--u)*4);align-items:center;min-height:0;overflow:hidden;font-size:calc(var(--u)*2.7)}
+.topic .ic{width:calc(var(--u)*20);height:calc(var(--u)*20);border-radius:50%;background:var(--tbg);display:flex;align-items:center;justify-content:center;color:var(--t2);align-self:center}
+.topic .ic svg{width:55%;height:55%}
+.topic.cos .ic{background:var(--pl);color:var(--p)}
+.topic h2{margin:0;font-size:2em;line-height:1.2;font-weight:900;color:var(--p3)}
+.topic .sub{margin:.2em 0 0;font:700 1.05em/1.4 'Cairo',sans-serif;color:var(--t2)}
+.topic .lead{margin:.6em 0 0;font-size:1.1em;line-height:1.55;color:var(--ink)}
+.topic.big .lead{font:800 1.6em/1.5 'Cairo',sans-serif;color:var(--p3);margin-top:.8em}
+.topic .grp{margin-top:.7em}
+.topic h3{margin:0 0 .3em;font:800 1.05em/1.3 'Cairo',sans-serif;color:var(--t2)}
+.topic .pts{list-style:none;margin:.6em 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:.45em 1.6em;gap:.45em 1.6em}
+.topic .grp .pts{margin-top:0}
+.topic .pts.one{grid-template-columns:minmax(0,1fr)}
+.topic .pts li{position:relative;padding-right:1.2em;line-height:1.45;font-weight:500}
+.topic .pts li::before{content:"";position:absolute;right:0;top:.5em;width:.55em;height:.55em;border-radius:50%;background:var(--t)}
+.topic.cos .pts li::before{background:var(--p)}
+.topic .sec{background:#fff;border:1px solid var(--line);border-radius:calc(var(--u)*1.8);padding:.5em .9em;margin-top:.55em}
+.topic .sec b{display:block;font-size:1.05em;color:var(--p);line-height:1.35}
+.topic .sec span{display:block;line-height:1.5}
+.topic .note{margin:.8em 0 0;background:var(--p);color:#fff;border-radius:calc(var(--u)*1.8);padding:.55em .9em;font:700 1em/1.5 'Cairo',sans-serif}
+.tag.c{background:var(--p)}
 
 /* lists */
 .grid12{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:calc(var(--u)*1.6);gap:calc(var(--u)*1.6);align-content:center}
@@ -273,6 +331,8 @@ img{display:block}
   .tip p{max-width:none}
   .offer.img{grid-template-columns:minmax(0,1fr);text-align:center}
   .offer.img .price{justify-content:center}
+  .topic{grid-template-columns:minmax(0,1fr);align-content:center;grid-gap:calc(var(--u)*2);gap:calc(var(--u)*2)}
+  .topic .ic{width:calc(var(--u)*13);height:calc(var(--u)*13)}
   .grid12{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ins{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -535,6 +595,13 @@ var ICON={
   pill:'<rect x="8" y="22" width="48" height="20" rx="10" transform="rotate(-35 32 32)"/><path d="M26 24l12 16"/>',
   test:'<path d="M24 6h16M28 6v18L14 50a6 6 0 0 0 5 8h26a6 6 0 0 0 5-8L36 24V6"/><path d="M20 40h24"/>',
   tooth:'<path d="M20 8c-8 0-12 6-12 14 0 10 4 14 6 24 1 6 3 10 6 10 4 0 4-14 12-14s8 14 12 14c[REDACTED-PAN]s-7-3-12-3z"/>',
+  stomach:'<path d="M26 6v10c0 6-14 9-14 23 0 10 8 19 20 19 13 0 22-10 22-22 0-10-8-15-15-13-6 2-7 8-13 6"/>',
+  thyroid:'<path d="M32 28c-4-10-20-13-20 1 0 12 12 16 20 8 8 8 20 4 20-8 0-14-16-11-20-1z"/><path d="M32 12v16"/>',
+  meter:'<rect x="16" y="14" width="32" height="44" rx="8"/><rect x="22" y="20" width="20" height="14" rx="3"/><path d="M30 6v8M34 6v8"/><circle cx="32" cy="46" r="4"/>',
+  clip:'<rect x="14" y="10" width="36" height="48" rx="5"/><path d="M24 6h16v8H24zM22 26h20M22 34h20M22 42h12"/>',
+  thermo:'<path d="M28 38V12a6 6 0 0 1 12 0v26a11 11 0 1 1-12 0z"/><path d="M34 22v22"/>',
+  face:'<path d="M32 6c-12 0-20 10-20 24 0 16 9 28 20 28s20-12 20-28C52 16 44 6 32 6z"/><path d="M24 28h4M36 28h4M26 44c4 3 8 3 12 0"/>',
+  sparkle:'<path d="M30 8l5 14 14 5-14 5-5 14-5-14-14-5 14-5z"/><path d="M49 40l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
   child:'<circle cx="32" cy="14" r="7"/><path d="M32 22v18M20 30l12-4 12 4M24 58l8-18 8 18"/>',
   walk:'<circle cx="36" cy="10" r="5"/><path d="M30 20l-8 10 4 4M30 20l8 4 6 8M30 20l-2 16 10 8 2 14M28 36l-8 22"/>'
 };
@@ -559,8 +626,17 @@ var make={
       (o.price?'<div class="price"><b>'+esc(o.price)+'</b>'+(o.old?'<s>'+esc(o.old)+'</s>':'')+'</div>':'')+
       (o.until?'<span class="until">'+esc(o.until)+'</span>':'')+'</div></div>';
   },
-  image:function(m){
-    return '<img src="'+esc(m.src)+'" alt="'+esc(m.title||'')+'">';
+  topic:function(t){
+    var cos=t.tag==='جلدية وتجميل';
+    function pts(list,one){return '<ul class="pts'+(one?' one':'')+'">'+map(list,function(x){return '<li>'+esc(x)+'</li>';})+'</ul>';}
+    var h='<span class="tag '+(cos?'c':'t')+'">'+esc(t.tag||'معلومة صحية')+'</span>'+
+      '<div class="topic'+(cos?' cos':'')+(t.big?' big':'')+'"><div class="ic">'+svg(t.icon)+'</div><div class="txt">'+
+      '<h2>'+esc(t.title)+'</h2>'+(t.sub?'<p class="sub">'+esc(t.sub)+'</p>':'')+(t.lead?'<p class="lead">'+esc(t.lead)+'</p>':'');
+    if(t.items)h+=pts(t.items,t.one);
+    if(t.groups)h+=map(t.groups,function(g){return '<div class="grp"><h3>'+esc(g.h)+'</h3>'+pts(g.items,g.one)+'</div>';});
+    if(t.sections)h+=map(t.sections,function(x){return '<div class="sec"><b>'+esc(x.h)+'</b><span>'+esc(x.t)+'</span></div>';});
+    if(t.note)h+='<p class="note">'+esc(t.note)+'</p>';
+    return h+'</div></div>';
   },
   clinics:function(list){
     return '<span class="tag">عياداتنا وأقسامنا</span><h2 class="ttl">رعاية متكاملة تحت سقف واحد</h2><div class="grid12">'+
@@ -579,7 +655,7 @@ function buildSlides(){
   if(DATA.clinics&&DATA.clinics.length)extra.push(['clinics',DATA.clinics]);
   if(DATA.insurers&&DATA.insurers.length)extra.push(['insurers',DATA.insurers]);
   var imgs=[];
-  for(i=0;i<(DATA.images||[]).length;i++)imgs.push(['image',DATA.images[i]]);
+  for(i=0;i<(DATA.topics||[]).length;i++)imgs.push(['topic',DATA.topics[i]]);
   while(tips.length||offers.length||extra.length||imgs.length){
     if(offers.length)others.push(offers.shift());
     if(imgs.length)others.push(imgs.shift());
@@ -604,13 +680,25 @@ function buildSlides(){
     }catch(e){}
   }
   if(els.length)go();
+  safe(fitAll);
+  setTimeout(function(){safe(fitAll);},1500);
+  setTimeout(function(){safe(fitAll);},5000);
+  window.addEventListener('resize',function(){safe(fitAll);});
 }
-function base(el){return el.getAttribute('data-type')==='image'?'slide pic':'slide';}
+function base(el){return 'slide';}
+function fitAll(){
+  var ts=document.getElementById('stage').getElementsByClassName('topic');
+  for(var i=0;i<ts.length;i++){
+    var t=ts[i];t.style.fontSize='';
+    var fs=parseFloat(window.getComputedStyle(t).fontSize),n=0;
+    while(t.scrollHeight>t.clientHeight+2&&n<25){fs=fs*0.95;t.style.fontSize=fs+'px';n++;}
+  }
+}
 function go(){
   var prev=els[cur];cur=(cur+1)%els.length;var el=els[cur];
   if(prev&&prev!==el){prev.className=base(prev)+' out';setTimeout(function(){if(prev.className===base(prev)+' out')prev.className=base(prev);},1000);}
   el.className=base(el)+' on';
-  var ms=(el.getAttribute('data-type')==='image'?(DATA.imageSeconds||DATA.seconds||10):(DATA.seconds||10))*1000;
+  var ms=(el.getAttribute('data-type')==='topic'?(DATA.topicSeconds||DATA.seconds||10):(DATA.seconds||10))*1000;
   bar.style.webkitTransition=bar.style.transition='none';
   bar.style.width='0';
   setTimeout(function(){bar.style.webkitTransition=bar.style.transition='width '+ms+'ms linear';bar.style.width='100%';},50);
