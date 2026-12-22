@@ -314,6 +314,8 @@ img{display:block}
 .tick .track{flex:none;display:flex;width:max-content;white-space:nowrap;will-change:transform}
 .tick .track span{font:700 calc(var(--u)*2.6) 'Cairo',sans-serif;color:var(--p3);padding:0 calc(var(--u)*3);flex:none;display:inline-flex;align-items:center}
 .tick .track span::after{content:"";margin-right:calc(var(--u)*3);width:calc(var(--u)*1.2);height:calc(var(--u)*1.2);border-radius:50%;background:var(--t)}
+.tick .cr{flex:none;display:flex;align-items:center;padding:0 calc(var(--u)*1.6);border-right:1px solid var(--line);background:#fff;color:var(--mut);font:600 calc(var(--u)*1.5)/1.2 'Tajawal',sans-serif;white-space:nowrap;position:relative;z-index:1}
+.tick .cr img{height:calc(var(--u)*4.6);width:auto;margin-left:calc(var(--u)*1)}
 @-webkit-keyframes tick{from{-webkit-transform:translateX(0)}to{-webkit-transform:translateX(50%)}}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(50%)}}
 
@@ -339,7 +341,6 @@ html.pt .wx .city{justify-content:space-around}
 html.pt .plist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:calc(var(--u)*.8);gap:calc(var(--u)*.8)}
 html.pt .plist li{flex-direction:column;padding:calc(var(--u)*.8);background:var(--pbg)}
 html.pt .plist li.on{background:var(--p)}
-html.pt .credit{display:none}
 html.pt .slide{padding:calc(var(--u)*4) calc(var(--u)*3.6)}
 html.pt .doc{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;grid-gap:calc(var(--u)*3);gap:calc(var(--u)*3);text-align:center}
 html.pt .doc .ph{height:100%;width:62%;justify-self:center}
@@ -394,12 +395,12 @@ html.pt .ins{grid-template-columns:repeat(2,minmax(0,1fr))}
       <div class="next"><span id="nextName">الصلاة القادمة</span><b id="nextLeft">--:--</b></div>
       <ul class="plist" id="plist"></ul>
     </div>
-    <p class="credit">© 2027 شركة <span dir="ltr">SGH.TECH</span>. جميع الحقوق محفوظة.</p>
   </aside>
 
   <footer class="tick">
     <div class="lbl">مجمع الأطباء</div>
     <div class="win"><div class="track" id="track"></div></div>
+    <div class="cr"><img src="assets/sgh-tech-emblem.svg" alt="SGH TECH"><span>© 2027 شركة <span dir="ltr">SGH.TECH</span>. جميع الحقوق محفوظة.</span></div>
   </footer>
 </div>
 <div class="hint gone" id="hint">اضغط على الشاشة لملء الشاشة</div>
