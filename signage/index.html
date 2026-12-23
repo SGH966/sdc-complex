@@ -69,7 +69,7 @@ var DATA = {
     job: "",                      // المسمى الوظيفي أو القسم
     month: "",                    // مثل: ديسمبر 2026
     photo: "",                    // مثل: assets/eom.jpg (اتركه فارغًا ليظهر شعار المجمع)
-    note: ""                      // كلمة شكر قصيرة (اختيارية)
+    note: "تميّزك يصنع الفرق، شكرًا لأنك جزء من عائلتنا."   // كلمة الشكر
   },
 
   offers: [
@@ -745,7 +745,7 @@ function buildSlides(){
   var n=Math.max(docs.length,others.length);
   for(i=0;i<n;i++){if(docs[i])seq.push(docs[i]);if(others[i])seq.push(others[i]);}
   var e=DATA.employeeOfMonth;
-  if(/[?&]eom=preview/.test(location.search))e={name:'اسم الموظف',job:'المسمى الوظيفي أو القسم',month:'ديسمبر 2026',photo:'',note:'كلمة شكر قصيرة تظهر هنا'};
+  if(/[?&]eom=preview/.test(location.search))e={name:'اسم الموظف',job:'المسمى الوظيفي أو القسم',month:'ديسمبر 2026',photo:'',note:(DATA.employeeOfMonth&&DATA.employeeOfMonth.note)||''};
   if(e&&e.name){seq.splice(Math.floor(seq.length/2),0,['eom',e]);seq.unshift(['eom',e]);}
   var stage=$('stage');bar=$('bar');
   for(i=0;i<seq.length;i++){
