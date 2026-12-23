@@ -36,6 +36,13 @@ var DATA = {
   lat: 19.7822, lon: 41.4339,     // موقع المجمع (للطقس وأوقات الصلاة)
   seconds: 10,                    // مدة عرض كل شريحة بالثواني
 
+  // صوت الأذان عند دخول وقت كل صلاة (الفجر، الظهر، العصر، المغرب، العشاء)
+  adhan: true,                    // اجعلها false لإيقاف الصوت
+  adhanVolume: 1,                 // من 0 إلى 1 (ارفع صوت التلفاز نفسه أيضًا)
+  // تسجيل أذان بصوت عاقب عزيز، ملكية عامة (CC0) من ويكيميديا كومنز
+  adhanSound: "https://upload.wikimedia.org/wikipedia/commons/7/7d/The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3",
+  adhanFajr: "",                  // رابط أذان خاص بالفجر إن توفر، وإلا يُستخدم نفس التسجيل
+
   // الكادر الطبي (من بطاقات الأطباء في الموقع)
   doctors: [
     { name: "الدكتورة هبة عبدالله", clinic: "عيادة الباطنية", photo: "assets/doc-heba.jpg",
@@ -323,6 +330,20 @@ img{display:block}
 .hint{position:fixed;bottom:calc(var(--u)*10);left:50%;-webkit-transform:translateX(-50%);transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;padding:calc(var(--u)*1) calc(var(--u)*2.4);border-radius:999px;font-size:calc(var(--u)*2);transition:opacity .6s;z-index:5}
 .hint.gone{opacity:0;pointer-events:none}
 
+/* ---------- adhan ---------- */
+.screen{position:relative}
+.adh{position:absolute;top:0;left:0;right:0;bottom:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;
+  background:#271A47;background:rgba(39,26,71,.97);opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s}
+.adh.on{opacity:1;visibility:visible}
+.adh svg{width:calc(var(--u)*18);height:calc(var(--u)*18);margin-bottom:calc(var(--u)*2)}
+.adh .a1{font:700 calc(var(--u)*4)/1.3 'Cairo',sans-serif;color:var(--tl)}
+.adh .a2{font:800 calc(var(--u)*10)/1.2 'Cairo',sans-serif;margin:calc(var(--u)*1) 0}
+.adh .a3{font:600 calc(var(--u)*3.4)/1.4 'Tajawal',sans-serif;color:rgba(255,255,255,.85)}
+.snd{position:absolute;top:calc(var(--u)*1);left:50%;-webkit-transform:translateX(-50%);transform:translateX(-50%);z-index:21;display:flex;align-items:center;white-space:nowrap;
+  background:#B3261E;color:#fff;border-radius:999px;padding:calc(var(--u)*.5) calc(var(--u)*2);font:700 calc(var(--u)*1.9)/1.4 'Tajawal',sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.snd svg{width:calc(var(--u)*2.6);height:calc(var(--u)*2.6);margin-left:calc(var(--u)*1);flex:none}
+.snd.gone{display:none}
+
 /* ---------- rotated screen (forced layout on a screen that reports the other direction) ---------- */
 html.rot .screen,html.rotl .screen{position:absolute;top:0;left:0;width:100vh;height:100vw}
 html.rot .screen{-webkit-transform-origin:0 0;transform-origin:0 0;-webkit-transform:translateX(100vw) rotate(90deg);transform:translateX(100vw) rotate(90deg)}
@@ -403,6 +424,13 @@ html.pt .ins{grid-template-columns:repeat(2,minmax(0,1fr))}
     <div class="win"><div class="track" id="track"></div></div>
     <div class="cr"><img src="assets/sgh-tech-emblem.svg" alt="SGH TECH"><span>© 2027 شركة <span dir="ltr">SGH.TECH</span>. جميع الحقوق محفوظة.</span></div>
   </footer>
+  <div class="adh" id="adh">
+    <svg viewBox="0 0 64 64" fill="none"><path d="M32 4c-1.6 4-6 6-6 10a6 6 0 0 0 12 0c0-4-4.4-6-6-10z" fill="#61C6C8"/><path d="M14 58V36c0-10 8-15 18-19 10 4 18 9 18 19v22" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/><path d="M6 58V26l3-5 3 5v32M52 58V26l3-5 3 5v32M2 58h60" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M26 58V46a6 6 0 0 1 12 0v12" stroke="#61C6C8" stroke-width="3.5"/></svg>
+    <div class="a1">حان الآن موعد أذان</div>
+    <div class="a2" id="adhName">&nbsp;</div>
+    <div class="a3" id="adhTime">&nbsp;</div>
+  </div>
+  <div class="snd gone" id="snd"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M17 9l5 6M22 9l-5 6"/></svg><span>صوت الأذان غير مفعّل: اضغط على الشاشة مرة واحدة</span></div>
 </div>
 <div class="hint gone" id="hint">اضغط على الشاشة لملء الشاشة</div>
 
@@ -490,11 +518,12 @@ function tickClock(){
     safe(function(){loadPrayers(n);});
   }
   safe(function(){updateNext(n);});
+  safe(function(){adhCheck(n);});
 }
 
 /* ---------- prayer times ---------- */
 var PR=[['fajr','الفجر'],['sunrise','الشروق'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']];
-var times=null;
+var times=null,nextK='dhuhr';
 function calcTimes(y,m,d,lat,lng,tz,ramadan){
   function rad(x){return x*Math.PI/180;}
   function deg(x){return x*180/Math.PI;}
@@ -558,6 +587,7 @@ function updateNext(n){
   var now=n.h*60+n.mi+n.s/60,order=['fajr','dhuhr','asr','maghrib','isha'],k=null,target,i;
   for(i=0;i<order.length;i++){if(times[order[i]]>now){k=order[i];break;}}
   if(k){target=times[k];}else{k='fajr';target=times.fajr+1440;}
+  nextK=k;
   var left=Math.max(0,Math.ceil((target-now)*60)),name='';
   for(i=0;i<PR.length;i++)if(PR[i][0]===k)name=PR[i][1];
   setText('nextName','متبقي على صلاة '+name);
@@ -740,6 +770,91 @@ function buildTicker(){
   setTimeout(setTick,3000);
 }
 
+/* ---------- adhan sound ----------
+   TV browsers block sound until someone presses the screen or the remote once.
+   A silent test play tells whether sound is allowed; until it is, a red badge asks for one press. */
+var adh={on:false,unlocked:false,playing:false,a:null,vol:1,last:'',hideT:null,test:false};
+function prName(k){for(var i=0;i<PR.length;i++)if(PR[i][0]===k)return PR[i][1];return '';}
+function adhSrc(k){return (k==='fajr'&&DATA.adhanFajr)?DATA.adhanFajr:DATA.adhanSound;}
+function adhBadge(){var b=$('snd');if(b)b.className='snd'+(adh.on&&!adh.unlocked?'':' gone');}
+function adhSetSrc(k){
+  var a=adh.a,src=adhSrc(k);
+  if(a.getAttribute('data-src')!==src){a.setAttribute('data-src',src);a.src=src;try{a.load();}catch(e){}}
+}
+function adhPlay(vol,ok,bad){
+  var a=adh.a,p,done=false;
+  function y(){if(!done){done=true;ok();}}
+  function no(){if(!done){done=true;bad();}}
+  a.muted=false;
+  try{a.volume=vol;}catch(e){}
+  try{p=a.play();}catch(e){no();return;}
+  if(p&&typeof p.then==='function'){p.then(y,no);}
+  else{setTimeout(function(){if(!a.paused)y();else no();},1500);}
+}
+function adhTry(){
+  if(!adh.on||adh.unlocked||adh.playing)return;
+  adhPlay(0,function(){
+    adh.unlocked=true;adhBadge();
+    if(!adh.playing){try{adh.a.pause();adh.a.currentTime=0;}catch(e){}}
+    try{adh.a.volume=adh.vol;}catch(e){}
+    if(adh.test){adh.test=false;setTimeout(function(){adhStart(nextK);},1500);}
+  },function(){adhBadge();});
+}
+function adhStop(){
+  clearTimeout(adh.hideT);
+  var o=$('adh');if(o)o.className='adh';
+  adh.playing=false;
+  try{adh.a.pause();}catch(e){}
+}
+function adhStart(k){
+  if(!times)return;
+  var f=fmt12(times[k]);
+  setText('adhName','صلاة '+prName(k));
+  setText('adhTime',f.t+' '+(f.ap==='ص'?'صباحًا':'مساءً')+' - '+DATA.city);
+  $('adh').className='adh on';
+  clearTimeout(adh.hideT);
+  adh.hideT=setTimeout(adhStop,240000);
+  adhSetSrc(k);
+  try{adh.a.currentTime=0;}catch(e){}
+  adh.playing=true;
+  adhPlay(adh.vol,function(){adh.unlocked=true;adhBadge();},function(){
+    adh.playing=false;adhBadge();
+    clearTimeout(adh.hideT);adh.hideT=setTimeout(adhStop,90000);
+  });
+}
+function adhCheck(n){
+  if(!adh.on||!times)return;
+  var now=n.h*60+n.mi,day=n.y+'-'+n.m+'-'+n.d,order=['fajr','dhuhr','asr','maghrib','isha'],i,k,key;
+  for(i=0;i<order.length;i++){
+    k=order[i];
+    if(Math.round(times[k])!==now)continue;
+    key=day+'-'+k;
+    if(adh.last===key||load('sdc-adh')===key)continue;
+    adh.last=key;store('sdc-adh',key);
+    adhStart(k);
+  }
+}
+function setupAdhan(){
+  if(!DATA.adhan||!DATA.adhanSound)return;
+  var a=document.createElement('audio');
+  if(!a||!a.play)return;
+  a.preload='auto';
+  a.setAttribute('playsinline','');
+  document.body.appendChild(a);
+  adh.a=a;adh.on=true;
+  adh.vol=typeof DATA.adhanVolume==='number'?Math.max(0,Math.min(1,DATA.adhanVolume)):1;
+  adh.test=/[?&]adhan=test/.test(location.search);
+  a.addEventListener('ended',function(){
+    adh.playing=false;clearTimeout(adh.hideT);adh.hideT=setTimeout(adhStop,6000);
+    adhSetSrc('dhuhr');
+  });
+  adhSetSrc('dhuhr');
+  adhTry();
+  document.addEventListener('click',adhTry);
+  document.addEventListener('keydown',adhTry);
+  document.addEventListener('touchend',adhTry);
+}
+
 /* ---------- full screen, cursor, wake lock ---------- */
 function setupScreen(){
   var curT=null,hint=$('hint');
@@ -763,11 +878,12 @@ function setupScreen(){
 safe(buildSlides);
 safe(buildTicker);
 safe(setupScreen);
+safe(setupAdhan);
 safe(tickClock);
 setInterval(function(){safe(tickClock);},1000);
 safe(loadWx);
 setInterval(function(){safe(loadWx);},15*60000);
-setTimeout(function(){if(navigator.onLine!==false)location.reload();},6*3600000);
+setTimeout(function(){if(navigator.onLine!==false&&!adh.unlocked)location.reload();},6*3600000);
 })();
 </script>
 </body>
