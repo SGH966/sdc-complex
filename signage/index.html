@@ -283,9 +283,9 @@ img{display:block}
 
 /* offer */
 .offer{flex:1;display:grid;align-items:center;justify-items:center;align-content:center;text-align:center;grid-gap:calc(var(--u)*2);gap:calc(var(--u)*2)}
-.offer.img{grid-template-columns:minmax(0,1fr) minmax(0,1fr);text-align:start}
+.offer.img{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-content:stretch;text-align:start;min-height:0}
 .offer .pic{width:100%;height:100%;max-height:100%;border-radius:calc(var(--u)*3);overflow:hidden}
-.offer .pic img{width:100%;height:100%;object-fit:cover}
+.offer .pic img{width:100%;height:100%;object-fit:contain}
 .offer h2{margin:0;font-size:calc(var(--u)*7);line-height:1.2;font-weight:900;color:var(--p3)}
 .offer p{margin:calc(var(--u)*1.6) 0 0;font-size:calc(var(--u)*3.4);color:var(--mut)}
 .offer .price{margin-top:calc(var(--u)*2.4);display:flex;align-items:baseline;justify-content:center}
@@ -386,7 +386,7 @@ html.pt .doc li::before{display:none}
 html.pt .doc .mark{justify-content:center;margin-top:calc(var(--u)*2.4)}
 html.pt .tip{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;align-content:center}
 html.pt .tip p{max-width:none}
-html.pt .offer.img{grid-template-columns:minmax(0,1fr);text-align:center}
+html.pt .offer.img{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;text-align:center}
 html.pt .offer.img .price{justify-content:center}
 html.pt .topic{grid-template-columns:minmax(0,1fr);align-content:center;grid-gap:calc(var(--u)*2);gap:calc(var(--u)*2)}
 html.pt .topic .ic{width:calc(var(--u)*13);height:calc(var(--u)*13)}
@@ -727,6 +727,7 @@ var els=[],cur=-1,timer=null,bar=null;
 function buildSlides(){
   var tips=[],offers=[],extra=[],others=[],seq=[],i;
   for(i=0;i<DATA.tips.length;i++)tips.push(['tip',DATA.tips[i]]);
+  if(/[?&]offer=preview/.test(location.search))offers.push(['offer',{title:'عنوان العرض',text:'وصف مختصر للعرض',price:'199 ريال',old:'299',until:'حتى نهاية الشهر',image:'assets/offer-sample.png'}]);
   for(i=0;i<DATA.offers.length;i++)offers.push(['offer',DATA.offers[i]]);
   if(DATA.clinics&&DATA.clinics.length)extra.push(['clinics',DATA.clinics]);
   if(DATA.insurers&&DATA.insurers.length)extra.push(['insurers',DATA.insurers]);
