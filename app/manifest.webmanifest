@@ -1,0 +1,12 @@
+{
+  "name": "مجمع الأطباء المختصون الطبي",
+  "short_name": "ملفي الطبي",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#3B2768",
+  "theme_color": "#3B2768",
+  "icons": [{ "src": "assets/logo-icon.png", "sizes": "292x343", "type": "image/png" }]
+}
