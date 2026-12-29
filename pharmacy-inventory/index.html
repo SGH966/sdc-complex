@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متابعة الأدوية - صيدلية مجمع الأطباء المختصون</title>
+<meta name="claude:search" content="صفحة عربية لمتابعة مخزون الأدوية في صيدلية: الكمية وتاريخ الانتهاء لكل دواء، مع تنبيهات بارزة للأدوية المنتهية أو التي تنتهي خلال شهر أو قلّت كميتها. يضيف المستخدم الأدوية ويعدّلها ويستورد القائمة من ملف إكسل أو CSV ويصدّرها. تصميم فاتح بالبنفسجي والفيروزي، يشبه أنظمة إدارة المخزون وجرد الصيدليات.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--pu:#62469a;--pu2:#4d3580;--te:#6bc0c2;--te2:#2d8f92;--bg:#fff;--sf:#f6f3fb;--sf2:#eef8f8;--ink:#1f1630;--mu:#6a6078;--ln:#e6e0ef;--red:#c62f3b;--redbg:#fdecee;--amb:#b26a00;--ambbg:#fff4e0;--grn:#2d8f5a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--te);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.15}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{background:var(--pu);color:#fff}
+.top{display:flex;align-items:center;gap:14px;padding:14px 16px;max-width:1240px;margin:0 auto;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:56px;height:68px;object-fit:contain;background:#fff;border-radius:14px;padding:4px}
+.brand b{display:block;font-size:19px;font-weight:800}
+.brand small{display:block;color:#cdeff0;font-size:14px;font-weight:500}
+.top .acts{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--ln);background:#fff;color:var(--pu2);font-weight:700;font-size:15px}
+.btn:hover{background:var(--sf)}
+.btn.pri{background:var(--te2);border-color:var(--te2);color:#fff}
+.btn.pri:hover{background:#257a7d}
+.btn.gh{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff}
+.btn.gh:hover{background:rgba(255,255,255,.22)}
+.btn.dan{color:var(--red);border-color:#f1c4c8}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.hero{background:linear-gradient(var(--pu) 0 58%,var(--bg) 58%)}
+.hero .wrap{padding-bottom:4px}
+.hl{color:#fff;padding:4px 0 18px}
+.hl h1{font-size:clamp(26px,4vw,40px);font-weight:800}
+.hl p{margin:6px 0 0;color:#e7e0f3;font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 6px 24px rgba(77,53,128,.12);border:1px solid var(--ln);text-align:start;display:flex;flex-direction:column;gap:6px;border-top:5px solid var(--te)}
+button.card{cursor:pointer}
+button.card:hover{transform:translateY(-1px)}
+.card .n{font-size:38px;font-weight:800;line-height:1}
+.card .l{font-weight:700}
+.card .s{color:var(--mu);font-size:14px}
+.card.ex{border-top-color:var(--red)}.card.ex .n{color:var(--red)}
+.card.nr{border-top-color:#e09a1c}.card.nr .n{color:var(--amb)}
+.card.lo{border-top-color:var(--pu)}.card.lo .n{color:var(--pu)}
+.card.tot .n{color:var(--te2)}
+.card.on{outline:3px solid var(--te);outline-offset:2px}
+@media(max-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card .n{font-size:30px}}
+.alerts{margin-top:16px;border-radius:18px;border:1px solid #f1c4c8;background:var(--redbg);padding:14px 16px}
+.alerts.ok{background:#eaf7ef;border-color:#bfe3cc}
+.alerts h2{font-size:19px;font-weight:800;display:flex;gap:8px;align-items:center}
+.alerts.ok h2{color:var(--grn)}
+.alerts h2 svg{flex:none}
+.alerts ul{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.alerts li{background:#fff;border-radius:12px;padding:9px 12px;display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid #f3d6d9}
+.alerts li b{font-weight:700;overflow-wrap:anywhere}
+.alerts .more{margin-top:8px}
+.chip{flex:none;display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.chip.ex{background:var(--redbg);color:var(--red)}
+.chip.nr{background:var(--ambbg);color:var(--amb)}
+.chip.lo{background:#efe9f8;color:var(--pu2)}
+.chip.ok{background:#e7f5ee;color:var(--grn)}
+.note{margin-top:12px;border-radius:14px;background:var(--sf2);padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px}
+.note[hidden]{display:none}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:20px 0 10px}
+.search{flex:1 1 260px;display:flex;align-items:center;gap:8px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:0 12px;height:46px}
+.search input{border:0;background:none;outline:none;flex:1;font-size:16px;height:100%}
+.tools select{height:46px;border-radius:12px;border:1px solid var(--ln);background:#fff;padding:0 10px;font-size:16px}
+.filt{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.filt button{flex:none;min-height:40px;border-radius:999px;border:1px solid var(--ln);background:#fff;padding:0 14px;font-weight:500;color:var(--mu)}
+.filt button.on{background:var(--pu);border-color:var(--pu);color:#fff}
+.list{border:1px solid var(--ln);border-radius:18px;overflow:hidden;margin-bottom:24px}
+.row{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1.3fr) minmax(0,1.4fr) minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--ln)}
+.row:first-child{border-top:0}
+.row.hd{background:var(--sf);font-size:14px;font-weight:700;color:var(--mu)}
+.row.ex{background:#fff7f8}
+.nm b{display:block;font-weight:700;font-size:17px;overflow-wrap:anywhere}
+.nm small{color:var(--mu);font-size:13px;overflow-wrap:anywhere}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:36px;height:36px;border-radius:10px;border:1px solid var(--ln);background:#fff;font-size:20px;font-weight:700;color:var(--pu2);display:grid;place-items:center}
+.qty span{min-width:42px;text-align:center;font-weight:800;font-size:18px}
+.qty span.low{color:var(--pu)}
+.dt b{display:block;font-weight:700;direction:ltr;text-align:right}
+.dt small{color:var(--mu);font-size:13px}
+.dt small.ex{color:var(--red);font-weight:700}.dt small.nr{color:var(--amb);font-weight:700}
+.empty{padding:40px 16px;text-align:center;color:var(--mu)}
+.empty b{display:block;color:var(--ink);font-size:19px;margin-bottom:6px}
+.empty .btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+@media(max-width:760px){
+ .row.hd{display:none}
+ .row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n s" "q d" "a a";row-gap:10px}
+ .nm{grid-area:n}.st{grid-area:s;justify-self:end}.qty{grid-area:q}.dt{grid-area:d;text-align:end}.ed{grid-area:a}
+ .ed .btn{width:100%;justify-content:center}
+}
+footer{border-top:1px solid var(--ln);color:var(--mu);font-size:14px;padding:16px 0 28px}
+footer .wrap{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+dialog{border:0;border-radius:20px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 32px);box-shadow:0 20px 60px rgba(31,22,48,.35);color:var(--ink)}
+dialog::backdrop{background:rgba(31,22,48,.45)}
+.dh{background:var(--pu);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dh h3{font-size:19px}
+.dh button{background:none;border:0;color:#fff;font-size:26px;width:44px;height:44px;border-radius:10px}
+.db{padding:16px 18px;display:grid;gap:12px}
+.db label{display:grid;gap:4px;font-weight:700;font-size:14px}
+.db input,.db textarea,.db select{width:100%;border:1px solid var(--ln);border-radius:10px;padding:10px 12px;font-size:16px;font-weight:400;background:#fff}
+.db textarea{min-height:70px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.df{padding:12px 18px 18px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start}
+.df .sp{margin-inline-start:auto}
+.err{color:var(--red);font-size:14px;font-weight:700}
+.muted{color:var(--mu);font-size:14px}
+.opts{display:grid;gap:8px}
+.opts label{display:flex;gap:10px;align-items:flex-start;font-weight:500;border:1px solid var(--ln);border-radius:12px;padding:10px 12px;cursor:pointer}
+.opts input{width:auto;margin-top:5px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.prog{height:10px;border-radius:6px;background:var(--sf);overflow:hidden}.prog i{display:block;height:100%;background:var(--te2);width:0}
+pre{background:var(--sf);border-radius:10px;padding:10px;max-height:240px;overflow:auto;direction:ltr;text-align:left;font-size:13px;margin:0}
+#toast{position:fixed;inset-inline:0;bottom:18px;display:flex;justify-content:center;pointer-events:none;z-index:50}
+#toast span{background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;font-weight:500;opacity:0;transform:translateY(10px);transition:.2s}
+#toast span.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="brand"><img src="mark.png" alt="شعار صيدلية مجمع الأطباء المختصون"><span><b>صيدلية مجمع الأطباء المختصون الطبي</b><small>Pharmacy · Specialist Doctors Medical Complex</small></span></div>
+  <div class="acts">
+   <button class="btn gh" id="bImport" type="button">استيراد قائمة</button>
+   <button class="btn gh" id="bExport" type="button">تصدير القائمة</button>
+   <button class="btn pri" id="bAdd" type="button">+ إضافة دواء</button>
+  </div>
+ </div>
+</header>
+<section class="hero">
+ <div class="wrap">
+  <div class="hl"><h1>متابعة كميات الأدوية وتواريخ الانتهاء</h1><p id="today">اليوم</p></div>
+  <div class="cards" id="cards">
+   <button class="card ex" data-f="ex" type="button"><span class="n" id="cEx">0</span><span class="l">منتهية الصلاحية</span><span class="s">تجاوزت تاريخ الانتهاء</span></button>
+   <button class="card nr" data-f="nr" type="button"><span class="n" id="cNr">0</span><span class="l">تنتهي خلال شهر</span><span class="s">30 يوماً أو أقل</span></button>
+   <button class="card lo" data-f="lo" type="button"><span class="n" id="cLo">0</span><span class="l">كمية منخفضة</span><span class="s">5 عبوات أو أقل</span></button>
+   <button class="card tot" data-f="all" type="button"><span class="n" id="cAll">0</span><span class="l">كل الأدوية</span><span class="s" id="cUnits">0 عبوة في المخزون</span></button>
+  </div>
+ </div>
+</section>
+<main class="wrap">
+ <div class="alerts" id="alerts" role="status"></div>
+ <div class="note" id="sampleNote" hidden><span>القائمة فيها أدوية تجريبية للتوضيح فقط. احذفها قبل إدخال أدويتك أو استيراد قائمتك.</span><button class="btn sm dan" id="bDelSample" type="button">حذف الأدوية التجريبية</button></div>
+ <div class="note" id="loadNote" hidden></div>
+ <div class="tools">
+  <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="ابحث بالاسم أو الرمز أو التشغيلة" aria-label="بحث"></label>
+  <select id="sort" aria-label="الترتيب">
+   <option value="exp">الأقرب انتهاءً أولاً</option>
+   <option value="qty">الأقل كمية أولاً</option>
+   <option value="name">حسب الاسم</option>
+   <option value="new">المضاف حديثاً</option>
+  </select>
+ </div>
+ <div class="filt" id="filt">
+  <button type="button" data-f="all" class="on">الكل</button>
+  <button type="button" data-f="alert">كل التنبيهات</button>
+  <button type="button" data-f="ex">منتهية</button>
+  <button type="button" data-f="nr">تنتهي خلال شهر</button>
+  <button type="button" data-f="lo">كمية منخفضة</button>
+  <button type="button" data-f="ok">سليمة</button>
+ </div>
+ <p class="muted" id="count"></p>
+ <div class="list" id="list"></div>
+</main>
+<footer><div class="wrap"><span>صيدلية مجمع الأطباء المختصون الطبي</span><span id="store">جارٍ تحميل القائمة…</span></div></footer>
+
+<dialog id="dEdit">
+ <form id="fEdit" method="dialog">
+  <div class="dh"><h3 id="eTitle">إضافة دواء</h3><button type="button" class="x" aria-label="إغلاق">×</button></div>
+  <div class="db">
+   <label>اسم الدواء *<input id="eName" required autocomplete="off"></label>
+   <div class="two">
+    <label>الرمز أو الباركود<input id="eCode" autocomplete="off" inputmode="numeric"></label>
+    <label>رقم التشغيلة<input id="eBatch" autocomplete="off"></label>
+   </div>
+   <div class="two">
+    <label>الكمية *<input id="eQty" type="number" min="0" step="1" required inputmode="numeric"></label>
+    <label>تاريخ الانتهاء *<input id="eExp" type="date" required></label>
+   </div>
+   <label>مكان الحفظ (الرف)<input id="eLoc" autocomplete="off"></label>
+   <label>ملاحظات<textarea id="eNotes"></textarea></label>
+   <p class="err" id="eErr"></p>
+  </div>
+  <div class="df">
+   <button class="btn pri" type="submit">حفظ</button>
+   <button class="btn x" type="button">إلغاء</button>
+   <button class="btn dan sp" type="button" id="eDel">حذف الدواء</button>
+  </div>
+ </form>
+</dialog>
+
+<dialog id="dConfirm">
+ <div class="dh"><h3 id="cTitle">تأكيد</h3><button type="button" class="x" aria-label="إغلاق">×</button></div>
+ <div class="db"><p id="cText" style="margin:0"></p></div>
+ <div class="df"><button class="btn dan" id="cYes" type="button">نعم، احذف</button><button class="btn x" type="button">إلغاء</button></div>
+</dialog>
+
+<dialog id="dImport">
+ <div class="dh"><h3>استيراد قائمة الأدوية</h3><button type="button" class="x" aria-label="إغلاق">×</button></div>
+ <div class="db" id="iBody">
+  <p style="margin:0">اختر ملف إكسل (xlsx) أو CSV. الصف الأول يحمل أسماء الأعمدة: <b>اسم الدواء، الرمز، رقم التشغيلة، الكمية، تاريخ الانتهاء، مكان الحفظ، ملاحظات</b>. أسهل طريقة: صدّر القائمة، عدّل الكميات والتواريخ في إكسل، ثم استوردها هنا.</p>
+  <label>الملف<input id="iFile" type="file" accept=".xlsx,.xls,.csv,text/csv"></label>
+  <div><button class="btn sm" id="bTpl" type="button">تنزيل نموذج فارغ</button></div>
+  <div id="iPrev"></div>
+ </div>
+ <div class="df" id="iFoot"><button class="btn pri" id="iGo" type="button" disabled>استيراد</button><button class="btn x" type="button">إلغاء</button></div>
+</dialog>
+
+<dialog id="dExport">
+ <div class="dh"><h3>تصدير القائمة</h3><button type="button" class="x" aria-label="إغلاق">×</button></div>
+ <div class="db">
+  <p style="margin:0">ينزّل الملف كل الأدوية بأعمدتها. عدّل فيه الكميات والتواريخ ثم استورده لتحديث القائمة. لا تحذف عمود «المعرّف» حتى تُحدَّث الأدوية نفسها.</p>
+  <div class="stats"><button class="btn pri" id="xX" type="button">ملف إكسل (xlsx)</button><button class="btn" id="xC" type="button">ملف CSV</button></div>
+  <p class="err" id="xErr"></p>
+  <div id="xCopy" hidden><p class="muted" style="margin:0 0 6px">التنزيل غير متاح هنا. انسخ النص والصقه في ملف إكسل:</p><pre id="xPre"></pre><button class="btn sm" id="xCp" type="button" style="margin-top:8px">نسخ</button></div>
+ </div>
+</dialog>
+
+<div id="toast"><span></span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+<script>
+{
+const DAYS_WARN = 30, LOW = 5, LSKEY = 'pharmacy-inv-meds-v1';
+const $ = i => document.getElementById(i);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const todayD = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+const parseYmd = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; };
+const daysLeft = s => { const d = parseYmd(s); return d ? Math.round((d - todayD()) / 864e5) : null; };
+const fmtDate = s => { const d = parseYmd(s); return d ? pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() : '—'; };
+const num = n => Number(n || 0).toLocaleString('ar-SA');
+
+let meds = new Map();          // id -> record
+let db = null, col = null, mode = 'loading', filter = 'all', loaded = false;
+
+function status(m) {
+  const d = daysLeft(m.expiry), s = [];
+  if (d !== null && d < 0) s.push('ex'); else if (d !== null && d <= DAYS_WARN) s.push('nr');
+  if (Number(m.qty) <= LOW) s.push('lo');
+  return s;
+}
+function leftText(d) {
+  if (d === null) return '';
+  if (d < 0) return 'منتهي منذ ' + num(-d) + ' يوم';
+  if (d === 0) return 'ينتهي اليوم';
+  if (d === 1) return 'ينتهي غداً';
+  if (d <= DAYS_WARN) return 'متبقٍ ' + num(d) + ' يوم';
+  const mo = Math.round(d / 30.4);
+  return mo < 12 ? 'متبقٍ ' + num(mo) + ' شهر' : 'متبقٍ ' + num(Math.round(d / 36.5) / 10) + ' سنة';
+}
+const CHIP = {ex: ['ex', 'منتهي'], nr: ['nr', 'قريب الانتهاء'], lo: ['lo', 'كمية منخفضة']};
+const chips = s => s.length ? s.map(k => `<span class="chip ${CHIP[k][0]}">${CHIP[k][1]}</span>`).join(' ') : '<span class="chip ok">سليم</span>';
+
+function render() {
+  $('today').textContent = 'اليوم ' + new Intl.DateTimeFormat('ar-SA-u-ca-gregory', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'}).format(new Date()) + ' · تنبيه قبل الانتهاء بـ30 يوماً وعند الكمية 5 أو أقل';
+  const all = [...meds.values()];
+  const tag = all.map(m => [m, status(m)]);
+  const cnt = k => tag.filter(([, s]) => s.includes(k)).length;
+  $('cEx').textContent = num(cnt('ex')); $('cNr').textContent = num(cnt('nr')); $('cLo').textContent = num(cnt('lo'));
+  $('cAll').textContent = num(all.length);
+  $('cUnits').textContent = num(all.reduce((a, m) => a + (Number(m.qty) || 0), 0)) + ' عبوة في المخزون';
+  document.querySelectorAll('#cards .card').forEach(c => c.classList.toggle('on', c.dataset.f === filter));
+  document.querySelectorAll('#filt button').forEach(c => c.classList.toggle('on', c.dataset.f === filter));
+  $('sampleNote').hidden = !all.some(m => m.sample);
+
+  // alerts panel
+  const al = tag.filter(([, s]) => s.length).sort((a, b) => rank(a) - rank(b));
+  const A = $('alerts');
+  if (!loaded) { A.className = 'alerts ok'; A.innerHTML = '<h2>جارٍ تحميل القائمة…</h2>'; }
+  else if (!al.length) { A.className = 'alerts ok'; A.innerHTML = '<h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>لا توجد تنبيهات اليوم</h2><p class="muted" style="margin:6px 0 0">لا يوجد دواء منتهٍ أو ينتهي خلال شهر أو كميته 5 أو أقل.</p>'; }
+  else {
+    A.className = 'alerts';
+    const top = al.slice(0, 9);
+    A.innerHTML = `<h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c62f3b" stroke-width="2.5" aria-hidden="true"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18v.5"/></svg>تنبيه: ${num(al.length)} ${al.length === 1 ? 'دواء يحتاج' : 'أدوية تحتاج'} متابعة</h2><ul>` +
+      top.map(([m, s]) => { const d = daysLeft(m.expiry); const why = [s.includes('ex') || s.includes('nr') ? leftText(d) : '', s.includes('lo') ? 'الكمية ' + num(m.qty) : ''].filter(Boolean).join(' · ');
+        return `<li><span><b>${esc(m.name)}</b><br><small class="muted">${esc(why)}</small></span>${chips(s)}</li>`; }).join('') + '</ul>' +
+      (al.length > top.length ? `<button class="btn sm more" type="button" data-f="alert">عرض كل التنبيهات (${num(al.length)})</button>` : '');
+  }
+
+  // list
+  const q = $('q').value.trim().toLowerCase();
+  let rows = tag.filter(([m, s]) =>
+    (filter === 'all' || (filter === 'alert' && s.length) || (filter === 'ok' && !s.length) || s.includes(filter)) &&
+    (!q || [m.name, m.code, m.batch, m.location, m.notes].some(v => String(v ?? '').toLowerCase().includes(q))));
+  const so = $('sort').value;
+  rows.sort(([a], [b]) => so === 'qty' ? a.qty - b.qty || cmpExp(a, b) : so === 'name' ? String(a.name).localeCompare(String(b.name), 'ar') : so === 'new' ? String(b.created || '').localeCompare(String(a.created || '')) : cmpExp(a, b) || a.qty - b.qty);
+  $('count').textContent = loaded ? (rows.length === all.length ? num(all.length) + ' دواء' : 'يظهر ' + num(rows.length) + ' من ' + num(all.length) + ' دواء') : '';
+  const L = $('list');
+  if (!loaded) { L.innerHTML = '<div class="empty">جارٍ التحميل…</div>'; return; }
+  if (!all.length) { L.innerHTML = '<div class="empty"><b>القائمة فارغة</b>أضف أول دواء أو استورد قائمتك من ملف إكسل.<div class="btns"><button class="btn pri" type="button" data-act="add">+ إضافة دواء</button><button class="btn" type="button" data-act="import">استيراد قائمة</button></div></div>'; return; }
+  if (!rows.length) { L.innerHTML = '<div class="empty"><b>لا توجد نتائج</b>جرّب كلمة بحث أخرى أو اختر «الكل».</div>'; return; }
+  L.innerHTML = '<div class="row hd"><span>الدواء</span><span>الكمية</span><span>تاريخ الانتهاء</span><span>الحالة</span><span></span></div>' +
+    rows.map(([m, s]) => { const d = daysLeft(m.expiry);
+      const sub = [m.code && 'الرمز ' + m.code, m.batch && 'التشغيلة ' + m.batch, m.location && 'الرف ' + m.location].filter(Boolean).join(' · ');
+      return `<div class="row${s.includes('ex') ? ' ex' : ''}" data-id="${esc(m.id)}">
+        <div class="nm"><b>${esc(m.name)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div>
+        <div class="qty"><button type="button" data-q="-1" aria-label="إنقاص الكمية">−</button><span class="${s.includes('lo') ? 'low' : ''}">${num(m.qty)}</span><button type="button" data-q="1" aria-label="زيادة الكمية">+</button></div>
+        <div class="dt"><b>${fmtDate(m.expiry)}</b><small class="${s.includes('ex') ? 'ex' : s.includes('nr') ? 'nr' : ''}">${esc(leftText(d))}</small></div>
+        <div class="st">${chips(s)}</div>
+        <div class="ed"><button class="btn sm" type="button" data-act="edit">تعديل</button></div></div>`; }).join('');
+}
+const rank = ([m, s]) => (s.includes('ex') ? 0 : s.includes('nr') ? 1 : 2) * 1e5 + (daysLeft(m.expiry) ?? 99999);
+const cmpExp = (a, b) => String(a.expiry || '9999').localeCompare(String(b.expiry || '9999'));
+
+/* ---------- storage ---------- */
+function lsSave() { if (mode !== 'local') return; try { localStorage.setItem(LSKEY, JSON.stringify([...meds.values()])); } catch (e) {} }
+function lsLoad() { try { const a = JSON.parse(localStorage.getItem(LSKEY) || '[]'); a.forEach(m => meds.set(m.id, m)); } catch (e) {} }
+const newId = () => 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const clean = m => ({id: m.id, name: String(m.name || '').trim(), code: String(m.code || '').trim(), batch: String(m.batch || '').trim(), qty: Math.max(0, Math.round(Number(m.qty) || 0)), expiry: m.expiry || '', location: String(m.location || '').trim(), notes: String(m.notes || '').trim(), created: m.created || new Date().toISOString(), updated: new Date().toISOString(), ...(m.sample ? {sample: true} : {})});
+
+const pending = new Map(); // id -> promise chain, one write at a time per doc
+function chain(id, fn) { const p = (pending.get(id) || Promise.resolve()).then(fn, fn); pending.set(id, p.catch(() => {})); return p; }
+async function save(m) {
+  m = clean(m); meds.set(m.id, m); render();
+  if (mode === 'local') { lsSave(); return; }
+  const body = {...m}; delete body.id;
+  try { await chain(m.id, () => col.doc(m.id).set(body)); } catch (e) { failed(e); throw e; }
+}
+async function remove(id) {
+  meds.delete(id); render();
+  if (mode === 'local') { lsSave(); return; }
+  try { await chain(id, () => col.doc(id).delete()); } catch (e) { failed(e); throw e; }
+}
+function failed(e) {
+  const c = e && e.code;
+  toast(c === 'quota_exceeded' ? 'امتلأت مساحة الحفظ، احذف بعض الأدوية القديمة' : c === 'invalid_argument' ? 'لا تملك صلاحية التعديل على هذه القائمة' : 'لم يُحفظ التعديل، حاول مرة أخرى');
+}
+
+async function boot() {
+  render();
+  const timer = setTimeout(() => { if (!loaded) { const n = $('loadNote'); n.hidden = false; n.textContent = 'تعذّر الوصول إلى القائمة المحفوظة حتى الآن. ستظهر تلقائياً عند الاتصال.'; } }, 10000);
+  try { db = window.claude ? await window.claude.use('db') : null; } catch (e) { db = null; }
+  if (!db) {
+    clearTimeout(timer); mode = 'local'; lsLoad(); loaded = true; $('loadNote').hidden = true;
+    $('store').textContent = 'القائمة محفوظة في هذا المتصفح على هذا الجهاز فقط، صدّرها دورياً كنسخة احتياطية'; render(); alertOnce(); return;
+  }
+  mode = 'db'; col = db.collection('meds');
+  $('store').textContent = 'القائمة محفوظة في حسابك وتظهر على كل أجهزتك';
+  col.onSnapshot(snap => {
+    for (const ch of snap.docChanges()) {
+      const id = ch.doc.id;
+      if (ch.type === 'removed') meds.delete(id); else meds.set(id, {...ch.doc.data(), id});
+    }
+    if (!snap.metadata.fromCache) { clearTimeout(timer); $('loadNote').hidden = true; if (!loaded) { loaded = true; render(); alertOnce(); return; } }
+    if (snap.metadata.fromCache && !loaded && snap.size) { loaded = true; }
+    render();
+  }, e => { clearTimeout(timer); loaded = true; const n = $('loadNote'); n.hidden = false; n.textContent = 'انقطع الاتصال بالقائمة المحفوظة. أعد فتح الصفحة لاحقاً.'; render(); });
+}
+function alertOnce() {
+  const n = [...meds.values()].filter(m => status(m).length).length;
+  if (n) toast('تنبيه: ' + num(n) + (n === 1 ? ' دواء يحتاج متابعة' : ' أدوية تحتاج متابعة'), 4500);
+}
+
+/* ---------- UI events ---------- */
+let tt;
+function toast(t, ms = 2600) { const s = document.querySelector('#toast span'); s.textContent = t; s.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => s.classList.remove('on'), ms); }
+function setFilter(f) { filter = f; render(); $('filt').scrollIntoView({block: 'start', behavior: 'smooth'}); }
+document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target.closest('.x') || e.target === d) d.close(); }));
+$('cards').addEventListener('click', e => { const c = e.target.closest('[data-f]'); if (c) setFilter(c.dataset.f); });
+$('filt').addEventListener('click', e => { const c = e.target.closest('[data-f]'); if (c) { filter = c.dataset.f; render(); } });
+$('alerts').addEventListener('click', e => { const c = e.target.closest('[data-f]'); if (c) setFilter(c.dataset.f); });
+$('q').addEventListener('input', render); $('sort').addEventListener('change', render);
+$('bAdd').onclick = () => openEdit(null);
+$('bImport').onclick = openImport; $('bExport').onclick = () => { $('xErr').textContent = ''; $('xCopy').hidden = true; $('dExport').showModal(); };
+
+const qTimers = new Map();
+$('list').addEventListener('click', e => {
+  const act = e.target.closest('[data-act]')?.dataset.act;
+  if (act === 'add') return openEdit(null);
+  if (act === 'import') return openImport();
+  const row = e.target.closest('.row[data-id]'); if (!row) return;
+  const m = meds.get(row.dataset.id); if (!m) return;
+  if (act === 'edit') return openEdit(m);
+  const qb = e.target.closest('[data-q]');
+  if (qb) {
+    const nq = Math.max(0, Number(m.qty) + Number(qb.dataset.q)); if (nq === m.qty) return;
+    const upd = {...m, qty: nq}; meds.set(m.id, upd); render();
+    clearTimeout(qTimers.get(m.id));
+    qTimers.set(m.id, setTimeout(() => save(meds.get(m.id) || upd).catch(() => {}), 700));
+  }
+});
+
+let editing = null;
+function openEdit(m) {
+  editing = m; $('eTitle').textContent = m ? 'تعديل دواء' : 'إضافة دواء'; $('eErr').textContent = '';
+  $('eName').value = m?.name || ''; $('eCode').value = m?.code || ''; $('eBatch').value = m?.batch || '';
+  $('eQty').value = m ? m.qty : ''; $('eExp').value = m?.expiry || ''; $('eLoc').value = m?.location || ''; $('eNotes').value = m?.notes || '';
+  $('eDel').hidden = !m; $('dEdit').showModal(); setTimeout(() => $('eName').focus(), 30);
+}
+$('fEdit').addEventListener('submit', async e => {
+  e.preventDefault();
+  const name = $('eName').value.trim(), qty = $('eQty').value, exp = $('eExp').value;
+  if (!name || qty === '' || !exp) { $('eErr').textContent = 'اكتب اسم الدواء والكمية وتاريخ الانتهاء.'; return; }
+  if (Number(qty) < 0) { $('eErr').textContent = 'الكمية لا تكون أقل من صفر.'; return; }
+  const m = {...(editing || {id: newId()}), name, code: $('eCode').value, batch: $('eBatch').value, qty, expiry: exp, location: $('eLoc').value, notes: $('eNotes').value};
+  if (editing?.sample) delete m.sample;
+  $('dEdit').close();
+  try { await save(m); toast(editing ? 'حُفظ التعديل' : 'أضيف الدواء'); } catch (er) {}
+});
+function ask(title, text, yes, fn) {
+  $('cTitle').textContent = title; $('cText').textContent = text; $('cYes').textContent = yes;
+  $('cYes').onclick = () => { $('dConfirm').close(); fn(); }; $('dConfirm').showModal();
+}
+$('eDel').onclick = () => { const m = editing; $('dEdit').close(); ask('حذف دواء', 'سيُحذف «' + m.name + '» من القائمة. لا يمكن التراجع.', 'نعم، احذف', async () => { try { await remove(m.id); toast('حُذف الدواء'); } catch (e) {} }); };
+$('bDelSample').onclick = () => { const s = [...meds.values()].filter(m => m.sample); ask('حذف الأدوية التجريبية', 'ستُحذف ' + num(s.length) + ' أدوية تجريبية، وتبقى الأدوية التي أضفتها.', 'نعم، احذفها', async () => { for (const m of s) { try { await remove(m.id); } catch (e) { break; } } toast('حُذفت الأدوية التجريبية'); }); };
+
+/* ---------- import / export ---------- */
+const COLS = [['id', 'المعرّف'], ['name', 'اسم الدواء'], ['code', 'الرمز / الباركود'], ['batch', 'رقم التشغيلة'], ['qty', 'الكمية'], ['expiry', 'تاريخ الانتهاء'], ['location', 'مكان الحفظ'], ['notes', 'ملاحظات']];
+const ALIAS = {
+  id: ['المعرف', 'المعرّف', 'id', 'معرف'],
+  name: ['اسم الدواء', 'الاسم', 'الدواء', 'اسم الصنف', 'الصنف', 'name', 'medicine', 'item', 'drug', 'product'],
+  code: ['الرمز / الباركود', 'الرمز', 'الباركود', 'رمز', 'باركود', 'كود', 'الكود', 'code', 'barcode', 'sku'],
+  batch: ['رقم التشغيلة', 'التشغيلة', 'رقم الدفعة', 'الدفعة', 'batch', 'lot', 'batch no'],
+  qty: ['الكمية', 'كمية', 'العدد', 'الرصيد', 'qty', 'quantity', 'stock', 'count'],
+  expiry: ['تاريخ الانتهاء', 'الانتهاء', 'تاريخ الصلاحية', 'الصلاحية', 'انتهاء الصلاحية', 'expiry', 'expiry date', 'exp', 'expiration', 'expiration date', 'exp date'],
+  location: ['مكان الحفظ', 'الرف', 'الموقع', 'المكان', 'location', 'shelf'],
+  notes: ['ملاحظات', 'ملاحظة', 'notes', 'note', 'remarks']
+};
+const normH = s => String(s ?? '').trim().toLowerCase().replace(/[ًٌٍَُِّْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/\s+/g, ' ').replace(/[*:]/g, '').trim();
+const HMAP = {}; for (const k in ALIAS) ALIAS[k].forEach(a => HMAP[normH(a)] = k);
+const AR = '٠١٢٣٤٥٦٧٨٩';
+const toEn = s => String(s ?? '').replace(/[٠-٩]/g, c => AR.indexOf(c)).replace(/[۰-۹]/g, c => '۰۱۲۳۴۵۶۷۸۹'.indexOf(c));
+
+function toDate(v) {
+  if (v == null || v === '') return '';
+  if (v instanceof Date && !isNaN(v)) return ymd(new Date(v.getFullYear(), v.getMonth(), v.getDate() + (v.getHours() >= 12 ? 1 : 0)));
+  if (typeof v === 'number' && v > 20000 && v < 80000) { const d = new Date(Math.round((v - 25569) * 864e5)); return ymd(new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())); }
+  const s = toEn(v).trim().replace(/[.\\]/g, '/');
+  let m, y, mo, d;
+  if ((m = /^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/.exec(s))) [y, mo, d] = [+m[1], +m[2], +m[3]];
+  else if ((m = /^(\d{1,2})[-/](\d{1,2})[-/](\d{2,4})$/.exec(s))) { [d, mo, y] = [+m[1], +m[2], +m[3]]; if (mo > 12 && d <= 12) [d, mo] = [mo, d]; }
+  else if ((m = /^(\d{1,2})[-/](\d{4})$/.exec(s))) { [mo, y] = [+m[1], +m[2]]; d = new Date(y, mo, 0).getDate(); }
+  else if ((m = /^(\d{4})[-/](\d{1,2})$/.exec(s))) { [y, mo] = [+m[1], +m[2]]; d = new Date(y, mo, 0).getDate(); }
+  else return null;
+  if (y < 100) y += 2000;
+  const dt = new Date(y, mo - 1, d);
+  return dt.getMonth() === mo - 1 && dt.getDate() === d ? ymd(dt) : null;
+}
+const keyOf = m => normH(m.code) ? 'c:' + normH(m.code) + '|' + normH(m.batch) : 'n:' + normH(m.name) + '|' + normH(m.batch);
+
+let plan = null;
+function openImport() { plan = null; $('iFile').value = ''; $('iPrev').innerHTML = ''; $('iGo').disabled = true; $('iGo').hidden = false; $('dImport').showModal(); }
+$('iFile').addEventListener('change', async () => {
+  const f = $('iFile').files[0]; plan = null; $('iGo').disabled = true; if (!f) return;
+  const P = $('iPrev');
+  if (!window.XLSX) { P.innerHTML = '<p class="err">أداة قراءة الملفات لم تُحمَّل بعد. انتظر لحظة ثم اختر الملف مرة أخرى.</p>'; return; }
+  P.innerHTML = '<p class="muted">جارٍ قراءة الملف…</p>';
+  try {
+    const buf = await f.arrayBuffer();
+    const isCsv = /\.csv$/i.test(f.name);
+    const wb = isCsv ? XLSX.read(new TextDecoder('utf-8').decode(buf), {type: 'string', raw: true}) : XLSX.read(buf, {type: 'array'});
+    const name = wb.SheetNames.find(n => /الأدوية|ادوية|meds|medicines|قائمة/i.test(n)) || wb.SheetNames[0];
+    const aoa = XLSX.utils.sheet_to_json(wb.Sheets[name], {header: 1, defval: '', raw: true});
+    let hi = aoa.findIndex(r => r.some(c => HMAP[normH(c)] === 'name'));
+    if (hi < 0) { P.innerHTML = '<p class="err">لم أجد عمود «اسم الدواء» في الملف. تأكد أن الصف الأول فيه أسماء الأعمدة، أو نزّل النموذج واستخدمه.</p>'; return; }
+    const map = aoa[hi].map(c => HMAP[normH(c)] || null);
+    const rows = [], errs = [];
+    aoa.slice(hi + 1).forEach((r, i) => {
+      const o = {}; map.forEach((k, j) => { if (k && !(k in o)) o[k] = r[j]; });
+      if (!String(o.name ?? '').trim() && !String(o.qty ?? '').trim() && !o.expiry) return;
+      const line = hi + i + 2;
+      if (!String(o.name ?? '').trim()) { errs.push('الصف ' + line + ': بدون اسم دواء'); return; }
+      const qs = toEn(o.qty).replace(/[,٬\s]/g, '');
+      const q = qs === '' ? 0 : Number(qs);
+      if (!Number.isFinite(q) || q < 0) { errs.push('الصف ' + line + ': الكمية غير صحيحة (' + o.qty + ')'); return; }
+      const ex = toDate(o.expiry);
+      if (ex === null) { errs.push('الصف ' + line + ': تاريخ الانتهاء غير مفهوم (' + o.expiry + ')'); return; }
+      if (ex === '') { errs.push('الصف ' + line + ': بدون تاريخ انتهاء'); return; }
+      rows.push({id: String(o.id ?? '').trim(), name: String(o.name).trim(), code: toEn(o.code).trim(), batch: String(o.batch ?? '').trim(), qty: Math.round(q), expiry: ex, location: o.location, notes: o.notes});
+    });
+    // match to existing records
+    const byKey = new Map(); for (const m of meds.values()) byKey.set(keyOf(m), m);
+    let add = 0, upd = 0, same = 0; const seen = new Set();
+    const items = rows.map(r => {
+      let ex = (r.id && meds.get(r.id)) || byKey.get(keyOf(r));
+      if (ex && seen.has(ex.id)) ex = null;
+      if (ex) { seen.add(ex.id); const nr = {...ex, ...r, id: ex.id, location: r.location ?? ex.location, notes: r.notes ?? ex.notes};
+        delete nr.sample; const changed = ['name', 'code', 'batch', 'qty', 'expiry', 'location', 'notes'].some(k => String(nr[k] ?? '').trim() !== String(ex[k] ?? '').trim());
+        changed ? upd++ : same++; return {rec: nr, changed}; }
+      add++; return {rec: {...r, id: newId()}, changed: true};
+    });
+    const missing = [...meds.values()].filter(m => !seen.has(m.id)).length;
+    plan = {items, missing, seen};
+    P.innerHTML = `<div class="stats"><span class="chip ok">${num(rows.length)} صف مقروء</span><span class="chip lo">${num(add)} جديد</span><span class="chip nr">${num(upd)} سيتحدّث</span><span class="chip">${num(same)} بلا تغيير</span></div>` +
+      (errs.length ? `<p class="err" style="margin:8px 0 4px">${num(errs.length)} صف لن يُستورد:</p><pre>${esc(errs.slice(0, 50).join('\n'))}</pre>` : '') +
+      (meds.size ? `<div class="opts" style="margin-top:10px"><label><input type="radio" name="im" value="merge" checked><span><b>تحديث ودمج</b><br><span class="muted">يحدّث الأدوية الموجودة ويضيف الجديدة، ويبقي ${num(missing)} دواء غير موجود في الملف كما هو.</span></span></label><label><input type="radio" name="im" value="replace"><span><b>استبدال القائمة كاملة</b><br><span class="muted">تصبح القائمة مثل الملف تماماً، ويُحذف ${num(missing)} دواء غير موجود فيه.</span></span></label></div>` : '');
+    $('iGo').disabled = !rows.length;
+  } catch (e) { P.innerHTML = '<p class="err">تعذّرت قراءة الملف. تأكد أنه ملف إكسل أو CSV سليم.</p>'; }
+});
+$('iGo').onclick = async () => {
+  if (!plan) return;
+  const replace = document.querySelector('input[name=im]:checked')?.value === 'replace';
+  const writes = plan.items.filter(x => x.changed).map(x => () => save(x.rec));
+  const dels = replace ? [...meds.values()].filter(m => !plan.seen.has(m.id)).map(m => () => remove(m.id)) : [];
+  const jobs = [...writes, ...dels], total = jobs.length;
+  $('iGo').disabled = true; $('iPrev').innerHTML = '<p style="margin:0 0 6px">جارٍ الحفظ… <span id="iN">0</span> من ' + num(total) + '</p><div class="prog"><i id="iBar"></i></div>';
+  let done = 0, bad = 0, i = 0;
+  const worker = async () => { while (i < jobs.length) { const j = jobs[i++]; try { await j(); } catch (e) { bad++; } done++; $('iN').textContent = num(done); $('iBar').style.width = (done / total * 100) + '%'; } };
+  await Promise.all([1, 2, 3, 4].map(worker));
+  $('iPrev').innerHTML = bad ? `<p class="err">تم ${num(done - bad)} وتعذّر ${num(bad)}. يمكنك إعادة الاستيراد بنفس الملف لإكمال الباقي.</p>` : `<p style="margin:0;font-weight:700;color:var(--grn)">تم الاستيراد: ${num(total)} تعديل.</p>`;
+  $('iGo').hidden = true; plan = null; toast('اكتمل الاستيراد');
+};
+
+let dl;
+const dlReady = (async () => { try { dl = window.claude ? await window.claude.use('downloads') : null; } catch (e) { dl = null; } })();
+function exportRows(blank) {
+  const head = COLS.map(c => c[1]);
+  if (blank) return [head, ['', 'مثال: باراسيتامول 500 ملغ', '6281234567890', 'B2301', 30, new Date(2027, 5, 30, 12), 'رف أ-3', '']];
+  const list = [...meds.values()].sort(cmpExp);
+  return [head, ...list.map(m => COLS.map(([k]) => k === 'expiry' ? (parseYmd(m.expiry) ? new Date(...m.expiry.split('-').map((v, i) => i === 1 ? v - 1 : +v), 12) : '') : k === 'qty' ? Number(m.qty) : (m[k] ?? '')))];
+}
+function toCsv(aoa) { return '\ufeff' + aoa.map(r => r.map(v => { v = v instanceof Date ? ymd(v) : String(v ?? ''); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(',')).join('\r\n'); }
+function toXlsx(aoa, blank) {
+  const ws = XLSX.utils.aoa_to_sheet(aoa, {dateNF: 'yyyy-mm-dd'});
+  ws['!cols'] = [{wch: 14}, {wch: 34}, {wch: 18}, {wch: 14}, {wch: 9}, {wch: 14}, {wch: 14}, {wch: 30}];
+  ws['!views'] = [{RTL: true}];
+  const wb = XLSX.utils.book_new(); wb.Workbook = {Views: [{RTL: true}]};
+  XLSX.utils.book_append_sheet(wb, ws, 'الأدوية');
+  const help = XLSX.utils.aoa_to_sheet([['طريقة الاستخدام'], ['عدّل الكمية وتاريخ الانتهاء في ورقة «الأدوية» ثم استورد الملف في صفحة المتابعة.'], ['اكتب التاريخ بصيغة 2027-06-30 أو 30/06/2027. يمكن كتابة الشهر والسنة فقط مثل 06/2027 فيُحسب آخر يوم في الشهر.'], ['اترك عمود «المعرّف» كما هو للأدوية الموجودة، واتركه فارغاً للأدوية الجديدة.'], ['الأعمدة المطلوبة: اسم الدواء، الكمية، تاريخ الانتهاء. باقي الأعمدة اختيارية.'], ['التنبيه يظهر للدواء المنتهي، والذي ينتهي خلال 30 يوماً، والذي كميته 5 أو أقل.']]);
+  help['!cols'] = [{wch: 100}]; help['!views'] = [{RTL: true}];
+  XLSX.utils.book_append_sheet(wb, help, 'تعليمات');
+  return new Blob([XLSX.write(wb, {bookType: 'xlsx', type: 'array'})]);
+}
+async function doExport(kind, blank) {
+  $('xErr').textContent = ''; await dlReady;
+  const aoa = exportRows(blank), stamp = ymd(new Date());
+  if (kind === 'xlsx' && !window.XLSX) { $('xErr').textContent = 'أداة إكسل لم تُحمَّل بعد، جرّب بعد لحظة أو اختر CSV.'; return; }
+  const data = kind === 'xlsx' ? toXlsx(aoa, blank) : toCsv(aoa);
+  const filename = (blank ? 'نموذج-قائمة-الأدوية' : 'قائمة-الأدوية-' + stamp) + '.' + kind;
+  if (!dl && !window.claude) { const blob = data instanceof Blob ? data : new Blob([data], {type: 'text/csv;charset=utf-8'}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); toast('تم تنزيل الملف'); return; }
+  if (!dl) { $('xCopy').hidden = false; $('xPre').textContent = toCsv(aoa).slice(1); if (!$('dExport').open) $('dExport').showModal(); return; }
+  try { await dl.save({filename, data}); toast('تم حفظ الملف'); }
+  catch (e) { if (e?.code === 'declined') return; if (e?.code === 'rate_limited') { toast('انتظر لحظة ثم حاول مرة أخرى'); return; } $('xCopy').hidden = false; $('xPre').textContent = toCsv(aoa).slice(1); if (!$('dExport').open) $('dExport').showModal(); }
+}
+$('xX').onclick = () => doExport('xlsx', false);
+$('xC').onclick = () => doExport('csv', false);
+$('bTpl').onclick = () => doExport(window.XLSX ? 'xlsx' : 'csv', true);
+$('xCp').onclick = async () => { try { await navigator.clipboard.writeText($('xPre').textContent); toast('نُسخ النص'); } catch (e) { toast('حدّد النص وانسخه يدوياً'); } };
+
+boot();
+setInterval(() => { if (loaded) render(); }, 36e5);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
